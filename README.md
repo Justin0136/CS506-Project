@@ -106,18 +106,20 @@ The SGO data is messy, and cleaning it well is a core part of the project:
   - **PR-AUC (precision-recall AUC):** the area under the precision-recall curve, traced across all decision thresholds. It focuses on how well the model finds the rare (injury) class. A random model scores roughly the share of injury crashes in the data, which is the baseline this project aims to beat by at least 0.10. This is the headline metric for the injury model.
   - **ROC-AUC:** the area under the ROC curve (true-positive rate vs. false-positive rate across all thresholds). It equals the probability that the model ranks a randomly chosen positive case above a randomly chosen negative one: 0.5 is random guessing, and 1.0 is perfect. This is the main metric for the secondary goal (ADS vs. Level 2 classification), where the classes are more balanced.
 
-## 8. Timeline (~10 weeks)
+## 8. Timeline (~10 weeks, updated after November check-in)
 
 | Week(s) | Dates (approx.) | Tasks |
 |---|---|---|
-| 1 | Sep 28 – Oct 4 | Repo setup, Makefile skeleton, SGO download script, data dictionary review |
+| 1 | Sep 28 – Oct 4 | Repo setup, data download, data dictionary review |
 | 2 | Oct 5 – Oct 11 | Freeze data snapshot; start schema merge of the pre- and post-June-2025 files |
 | 3–4 | Oct 12 – Oct 25 | Cleaning: schema merge, deduplication, missing/redacted handling. Exploratory visualizations. **October check-in** |
-| 5–6 | Oct 26 – Nov 8 | Feature engineering; ADS-only baseline and logistic regression; first tree models; crash-partner ablation |
-| 7 | Nov 9 – Nov 15 | Tuning, temporal-split evaluation, SHAP analysis. **November check-in** |
-| 8 | Nov 16 – Nov 22 | Secondary goal (ADS vs. Level 2 classifier); interactive map and final plots. Open-Meteo weather context only if ahead of schedule |
-| 9 | Nov 23 – Nov 29 | Tests, GitHub Actions workflow, README final report *(Thanksgiving week — lighter load)* |
-| 10 | Nov 30 – Dec 9 | Record and upload 10-minute presentation; final polish. **Due Dec 9** |
+| 5–6 | Oct 26 – Nov 8 | Model input prep and temporal split; time trends EDA; Level 2 cleaning |
+| 7 | Nov 9 – Nov 15 | Injury models (baseline, logistic regression, random forest, XGBoost) with Crash With ablation; ADS vs. Level 2 classifier; injury rate trends |
+| 8 | Nov 16 – Nov 22 | **November check-in (Nov 19)** |
+| 9 | Nov 23 – Nov 29 | Feature engineering from check-in feedback (direction of impact, other vehicle's movement); recall-focused cutoff *(Thanksgiving week)* |
+| 10 | Nov 30 – Dec 2 | Add new features to the main models; confusion matrix; ensembling. Team meeting ~Dec 2 |
+| 10 | Dec 3 – Dec 5 | Interactive map and final plots; Makefile, tests, GitHub Actions workflow; README final report |
+| 10 | Dec 5 – Dec 9 | Record and upload 10-minute presentation; final polish. **Due Dec 9** |
 
 ## 9. Known Limitations
 
@@ -188,6 +190,31 @@ The SGO data is messy, and cleaning it well is a core part of the project:
 - **Waymo vs. non-Waymo:** 8.9% vs. 13.0% among reported crashes. Waymo is 83–88% of ADS crashes since 2024, so the overall ADS trend mostly follows Waymo.
 - Without mileage data these are not crash rates, and they do not show that newer vehicles or any company are safer.
 - Details: `docs/injury_rate_trends.md`.
+
+---
+
+## Revisions After November Check-In
+
+### New features for injury prediction
+- Check-in feedback: Crash With was the only strong feature, so new features were engineered from columns in the raw ADS files. Same setup as the models above.
+- **Direction of impact:** which side of each vehicle was hit (front, rear, side), plus head-on, side impact and rear-ended while stopped (from the `SV/CP Contact Area` columns).
+- **Other vehicle's movement:** what the crash partner was doing just before the crash (from `CP Pre-Crash Movement`).
+- Also tested: speed bins, a stopped flag, one bad-weather flag, Waymo, driverless, state, and number of impact points.
+
+| Feature set (best model, 2026) | PR-AUC (95% range) |
+|---|---|
+| Baseline | 0.09 |
+| Current features (no Crash With) | 0.11 (0.09–0.15) |
+| Direction of impact + other vehicle's movement | 0.20 (0.15–0.27) |
+| Direction + movement + number of impact points | 0.24 (0.18–0.33) |
+| Crash With only | 0.15 (0.11–0.22) |
+| Direction + movement + Crash With | 0.25 (0.18–0.35) |
+
+- **Without Crash With,** the new features raise PR-AUC from 0.11 to 0.20, meeting the +0.10 target. They also beat Crash With alone (0.15): how the crash happened matters more than what was hit.
+- Speed bins, weather, Waymo, driverless and state added little.
+- Number of impact points scores higher (0.24) but may partly reflect crash severity, so whether to use it is still to be decided.
+- **Recall check:** with a cutoff picked on 2025 to catch about 75% of injuries, the direction + movement random forest catches 91% of 2026 injuries while flagging 57% of crashes (precision 15%). The current features flag 71% of crashes for similar recall (precision 12%).
+- Details: `docs/feature_experiments.md`.
 
 ---
 
