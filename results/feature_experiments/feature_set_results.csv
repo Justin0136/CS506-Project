@@ -1,0 +1,19 @@
+feature set,model,PR-AUC,PR-AUC 95% low,PR-AUC 95% high,recall at cutoff,precision at cutoff,share of crashes flagged
+Current features,Logistic regression,0.105,0.082,0.135,0.899,0.103,0.809
+Current features,Random forest,0.111,0.087,0.147,0.899,0.117,0.712
+"Simplified (speed bins, stopped, 1 bad-weather flag)",Logistic regression,0.105,0.083,0.135,0.899,0.104,0.801
+"Simplified (speed bins, stopped, 1 bad-weather flag)",Random forest,0.121,0.093,0.165,0.962,0.108,0.827
+Simplified + direction of impact,Logistic regression,0.168,0.123,0.23,0.886,0.139,0.591
+Simplified + direction of impact,Random forest,0.182,0.137,0.248,0.924,0.142,0.605
+Simplified + other vehicle's movement,Logistic regression,0.131,0.102,0.172,0.886,0.125,0.661
+Simplified + other vehicle's movement,Random forest,0.185,0.137,0.258,0.861,0.142,0.564
+"Simplified + context (Waymo, driverless, state)",Logistic regression,0.119,0.092,0.169,0.911,0.102,0.827
+"Simplified + context (Waymo, driverless, state)",Random forest,0.129,0.095,0.18,1.0,0.099,0.934
+Direction of impact + other vehicle's movement,Logistic regression,0.178,0.129,0.239,0.924,0.134,0.639
+Direction of impact + other vehicle's movement,Random forest,0.198,0.149,0.272,0.911,0.149,0.567
+Direction + movement + number of impact points,Logistic regression,0.194,0.14,0.263,0.924,0.132,0.651
+Direction + movement + number of impact points,Random forest,0.236,0.176,0.328,0.911,0.156,0.545
+Crash With only,Logistic regression,0.144,0.104,0.209,0.975,0.112,0.807
+Crash With only,Random forest,0.146,0.105,0.215,0.975,0.101,0.894
+Direction + movement + Crash With,Logistic regression,0.253,0.178,0.347,0.899,0.141,0.591
+Direction + movement + Crash With,Random forest,0.198,0.153,0.261,0.949,0.153,0.575
