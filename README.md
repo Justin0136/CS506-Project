@@ -238,18 +238,6 @@ The SGO data is messy, and cleaning it well is a core part of the project:
 
 ---
 
-## AI Use Disclosure
-
-This project used Claude (Anthropic) as an assistant during the proposal stage for:
-- editing the proposal README, including making sure all sections align with the project requirements;
-- reviewing the NHTSA data dictionaries to identify relevant fields and schema differences.
-
-All AI-assisted content was checked against primary sources (NHTSA documentation and data files).
-
-In November, an AI coding assistant (Claude in Cursor) helped add the new features to the main injury models: it moved the feature code into `scripts/injury_features.py`, wrote `scripts/train_injury_models.py` and `tests/test_injury_models.py`, ran the models, and drafted `docs/injury_models_nov.md` and the matching README section. Its checks were run in code: the shared features match the original experiment code exactly, the saved predictions reproduce the reported metrics, and the splits are unchanged. The team reviews the results and write-up.
-
----
-
 ## How to run (injury models)
 
 ```
