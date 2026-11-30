@@ -45,7 +45,7 @@ A cutoff was picked on 2025 to catch about 75% of injuries. On 2026, the directi
 
 - Only 79 injuries in the test set, so ranges are wide. Differences of a few points are within noise.
 - Contact areas describe the crash itself, but they are reported after the crash. Direction of impact is a reasonable "at the moment of crash" feature; the number of impact points is less clearly so.
-- This is an experiment script. Direction of impact + other vehicle's movement has since been added to the main models: the feature code now lives in `scripts/injury_features.py` (used by this script too), and results are in `docs/injury_models_nov.md`.
+- This is an experiment script. The features we keep should be added to the shared input prep (`scripts/model_features.py`), and the main models rerun.
 
 ## File locations
 Code: `scripts/feature_experiments.py`  
