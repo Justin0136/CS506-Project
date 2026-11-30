@@ -216,6 +216,26 @@ The SGO data is messy, and cleaning it well is a core part of the project:
 - **Recall check:** with a cutoff picked on 2025 to catch about 75% of injuries, the direction + movement random forest catches 91% of 2026 injuries while flagging 57% of crashes (precision 15%). The current features flag 71% of crashes for similar recall (precision 12%).
 - Details: `docs/feature_experiments.md`.
 
+### Main models with the new features
+- Direction of impact + other vehicle's movement (Emily's full set, without number of impact points) is now in the main models. The feature code lives in `scripts/injury_features.py`, shared with the experiment script.
+- Five feature setups (original features with and without Crash With, new features with and without Crash With, Crash With only) × logistic regression, random forest and XGBoost, all searched the same way.
+- **Cutoff:** picked on 2025 from the 2021–2024 model so that at least 75% of 2025 injuries are flagged, then kept fixed for the retrained model on 2026. Precision, recall, the share of crashes flagged and confusion matrices are reported, not just macro-F1 at 0.5.
+
+| Features | Best on 2025 | 2025 PR-AUC | 2026 PR-AUC (95% range) | 2026 recall | 2026 precision | 2026 flagged |
+|---|---|---|---|---|---|---|
+| Original + Crash With | Logistic regression | 0.195 | 0.18 (0.12–0.26) | 94% | 12% | 75% |
+| Original, no Crash With | Random forest | 0.150 | 0.11 (0.09–0.15) | 94% | 11% | 83% |
+| New + Crash With | XGBoost | 0.217 | 0.24 (0.17–0.32) | 97% | 12% | 73% |
+| New, no Crash With | XGBoost | 0.196 | 0.19 (0.14–0.26) | 92% | 13% | 64% |
+| Crash With only | (all tied) | 0.151 | 0.14–0.15 | 96–97% | 10–12% | 77–89% |
+
+- **Without Crash With,** the new features raise 2025 PR-AUC from 0.13–0.15 to 0.16–0.20 and flag fewer crashes for the same recall (46–59% vs. 60–82% on 2025).
+- **Precision stays low (10–16%):** catching most injuries means flagging about half of all crashes or more.
+- **The cutoff doesn't carry over exactly:** set for 75% recall on 2025, it catches 91–97% of 2026 injuries for most models, because 2026 scores shift and retraining raises them. One model (original XGBoost without Crash With) drops to 22%.
+- **Contact areas are reported after the crash,** so these models answer "given how a reported crash happened, was someone likely hurt?", not "can injury be predicted before a crash?"
+- 2026 was already looked at in the feature experiments, so it was used for reporting only; models were compared on 2025.
+- Details: `docs/injury_models_nov.md`. Per-crash scores for ensembling: `results/injury_models/predictions.csv`.
+
 ---
 
 ## AI Use Disclosure
@@ -226,6 +246,17 @@ This project used Claude (Anthropic) as an assistant during the proposal stage f
 
 All AI-assisted content was checked against primary sources (NHTSA documentation and data files).
 
+In November, an AI coding assistant (Claude in Cursor) helped add the new features to the main injury models: it moved the feature code into `scripts/injury_features.py`, wrote `scripts/train_injury_models.py` and `tests/test_injury_models.py`, ran the models, and drafted `docs/injury_models_nov.md` and the matching README section. Its checks were run in code: the shared features match the original experiment code exactly, the saved predictions reproduce the reported metrics, and the splits are unchanged. The team reviews the results and write-up.
+
 ---
 
-*Build, run, and test instructions will be added here as the codebase is developed. The final version of this README will serve as the project report.*
+## How to run (injury models)
+
+```
+pip install -r requirements.txt
+python scripts/prepare_ads_model.py        # train / validate / test splits (already in data/processed/model_input)
+python scripts/train_injury_models.py      # main injury models with the new features -> results/injury_models/
+python tests/test_injury_models.py         # checks for the shared features and cutoff logic
+```
+
+*Remaining build, run, and test instructions will be added here as the codebase is developed. The final version of this README will serve as the project report.*

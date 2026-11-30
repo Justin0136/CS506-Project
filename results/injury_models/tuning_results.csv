@@ -1,0 +1,121 @@
+config,model,setting,val PR-AUC
+Original + Crash With,Logistic regression,{'C': 0.01},0.1944
+Original + Crash With,Logistic regression,{'C': 0.1},0.1919
+Original + Crash With,Logistic regression,{'C': 1},0.1933
+Original + Crash With,Logistic regression,{'C': 10},0.1947
+Original + Crash With,Random forest,"{'min_samples_leaf': 1, 'max_depth': None}",0.1336
+Original + Crash With,Random forest,"{'min_samples_leaf': 1, 'max_depth': 5}",0.1697
+Original + Crash With,Random forest,"{'min_samples_leaf': 1, 'max_depth': 10}",0.1516
+Original + Crash With,Random forest,"{'min_samples_leaf': 5, 'max_depth': None}",0.1717
+Original + Crash With,Random forest,"{'min_samples_leaf': 5, 'max_depth': 5}",0.174
+Original + Crash With,Random forest,"{'min_samples_leaf': 5, 'max_depth': 10}",0.171
+Original + Crash With,Random forest,"{'min_samples_leaf': 10, 'max_depth': None}",0.154
+Original + Crash With,Random forest,"{'min_samples_leaf': 10, 'max_depth': 5}",0.1633
+Original + Crash With,Random forest,"{'min_samples_leaf': 10, 'max_depth': 10}",0.1547
+Original + Crash With,Random forest,"{'min_samples_leaf': 20, 'max_depth': None}",0.1369
+Original + Crash With,Random forest,"{'min_samples_leaf': 20, 'max_depth': 5}",0.1384
+Original + Crash With,Random forest,"{'min_samples_leaf': 20, 'max_depth': 10}",0.1369
+Original + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1905
+Original + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1796
+Original + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.158
+Original + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1464
+Original + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1549
+Original + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1724
+Original + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1333
+Original + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1454
+"Original, no Crash With",Logistic regression,{'C': 0.01},0.1309
+"Original, no Crash With",Logistic regression,{'C': 0.1},0.1292
+"Original, no Crash With",Logistic regression,{'C': 1},0.1298
+"Original, no Crash With",Logistic regression,{'C': 10},0.1302
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 1, 'max_depth': None}",0.1301
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 1, 'max_depth': 5}",0.1417
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 1, 'max_depth': 10}",0.1355
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 5, 'max_depth': None}",0.1496
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 5, 'max_depth': 5}",0.1414
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 5, 'max_depth': 10}",0.1482
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 10, 'max_depth': None}",0.1463
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 10, 'max_depth': 5}",0.1413
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 10, 'max_depth': 10}",0.1468
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 20, 'max_depth': None}",0.134
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 20, 'max_depth': 5}",0.135
+"Original, no Crash With",Random forest,"{'min_samples_leaf': 20, 'max_depth': 10}",0.134
+"Original, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1406
+"Original, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1406
+"Original, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1291
+"Original, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1292
+"Original, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1391
+"Original, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1405
+"Original, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1298
+"Original, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1256
+New + Crash With,Logistic regression,{'C': 0.01},0.198
+New + Crash With,Logistic regression,{'C': 0.1},0.1867
+New + Crash With,Logistic regression,{'C': 1},0.1799
+New + Crash With,Logistic regression,{'C': 10},0.1785
+New + Crash With,Random forest,"{'min_samples_leaf': 1, 'max_depth': None}",0.1719
+New + Crash With,Random forest,"{'min_samples_leaf': 1, 'max_depth': 5}",0.1716
+New + Crash With,Random forest,"{'min_samples_leaf': 1, 'max_depth': 10}",0.1847
+New + Crash With,Random forest,"{'min_samples_leaf': 5, 'max_depth': None}",0.182
+New + Crash With,Random forest,"{'min_samples_leaf': 5, 'max_depth': 5}",0.1687
+New + Crash With,Random forest,"{'min_samples_leaf': 5, 'max_depth': 10}",0.1779
+New + Crash With,Random forest,"{'min_samples_leaf': 10, 'max_depth': None}",0.1638
+New + Crash With,Random forest,"{'min_samples_leaf': 10, 'max_depth': 5}",0.1612
+New + Crash With,Random forest,"{'min_samples_leaf': 10, 'max_depth': 10}",0.1632
+New + Crash With,Random forest,"{'min_samples_leaf': 20, 'max_depth': None}",0.1533
+New + Crash With,Random forest,"{'min_samples_leaf': 20, 'max_depth': 5}",0.1507
+New + Crash With,Random forest,"{'min_samples_leaf': 20, 'max_depth': 10}",0.1534
+New + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1987
+New + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.2029
+New + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1941
+New + Crash With,XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.2152
+New + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1929
+New + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.2166
+New + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1944
+New + Crash With,XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.2149
+"New, no Crash With",Logistic regression,{'C': 0.01},0.1563
+"New, no Crash With",Logistic regression,{'C': 0.1},0.1512
+"New, no Crash With",Logistic regression,{'C': 1},0.1469
+"New, no Crash With",Logistic regression,{'C': 10},0.1468
+"New, no Crash With",Random forest,"{'min_samples_leaf': 1, 'max_depth': None}",0.1663
+"New, no Crash With",Random forest,"{'min_samples_leaf': 1, 'max_depth': 5}",0.1672
+"New, no Crash With",Random forest,"{'min_samples_leaf': 1, 'max_depth': 10}",0.1835
+"New, no Crash With",Random forest,"{'min_samples_leaf': 5, 'max_depth': None}",0.1611
+"New, no Crash With",Random forest,"{'min_samples_leaf': 5, 'max_depth': 5}",0.158
+"New, no Crash With",Random forest,"{'min_samples_leaf': 5, 'max_depth': 10}",0.1621
+"New, no Crash With",Random forest,"{'min_samples_leaf': 10, 'max_depth': None}",0.1582
+"New, no Crash With",Random forest,"{'min_samples_leaf': 10, 'max_depth': 5}",0.1565
+"New, no Crash With",Random forest,"{'min_samples_leaf': 10, 'max_depth': 10}",0.1582
+"New, no Crash With",Random forest,"{'min_samples_leaf': 20, 'max_depth': None}",0.1548
+"New, no Crash With",Random forest,"{'min_samples_leaf': 20, 'max_depth': 5}",0.1541
+"New, no Crash With",Random forest,"{'min_samples_leaf': 20, 'max_depth': 10}",0.1548
+"New, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1694
+"New, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1791
+"New, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1816
+"New, no Crash With",XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1959
+"New, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1823
+"New, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1939
+"New, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1841
+"New, no Crash With",XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1885
+Crash With only,Logistic regression,{'C': 0.01},0.1509
+Crash With only,Logistic regression,{'C': 0.1},0.1509
+Crash With only,Logistic regression,{'C': 1},0.1509
+Crash With only,Logistic regression,{'C': 10},0.1509
+Crash With only,Random forest,"{'min_samples_leaf': 1, 'max_depth': None}",0.1509
+Crash With only,Random forest,"{'min_samples_leaf': 1, 'max_depth': 5}",0.1511
+Crash With only,Random forest,"{'min_samples_leaf': 1, 'max_depth': 10}",0.1511
+Crash With only,Random forest,"{'min_samples_leaf': 5, 'max_depth': None}",0.1511
+Crash With only,Random forest,"{'min_samples_leaf': 5, 'max_depth': 5}",0.1511
+Crash With only,Random forest,"{'min_samples_leaf': 5, 'max_depth': 10}",0.1511
+Crash With only,Random forest,"{'min_samples_leaf': 10, 'max_depth': None}",0.1488
+Crash With only,Random forest,"{'min_samples_leaf': 10, 'max_depth': 5}",0.1388
+Crash With only,Random forest,"{'min_samples_leaf': 10, 'max_depth': 10}",0.1488
+Crash With only,Random forest,"{'min_samples_leaf': 20, 'max_depth': None}",0.135
+Crash With only,Random forest,"{'min_samples_leaf': 20, 'max_depth': 5}",0.135
+Crash With only,Random forest,"{'min_samples_leaf': 20, 'max_depth': 10}",0.135
+Crash With only,XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1509
+Crash With only,XGBoost,"{'max_depth': 3, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1487
+Crash With only,XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1503
+Crash With only,XGBoost,"{'max_depth': 3, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1503
+Crash With only,XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1509
+Crash With only,XGBoost,"{'max_depth': 5, 'learning_rate': 0.03, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1509
+Crash With only,XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 1, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1503
+Crash With only,XGBoost,"{'max_depth': 5, 'learning_rate': 0.1, 'min_child_weight': 5, 'subsample': 0.8, 'colsample_bytree': 0.8}",0.1503
