@@ -17,3 +17,13 @@ Crash With only,Logistic regression,0.144,0.104,0.209,0.975,0.112,0.807
 Crash With only,Random forest,0.146,0.105,0.215,0.975,0.101,0.894
 Direction + movement + Crash With,Logistic regression,0.253,0.178,0.347,0.899,0.141,0.591
 Direction + movement + Crash With,Random forest,0.198,0.153,0.261,0.949,0.153,0.575
+Time of day,Logistic regression,0.124,0.095,0.156,0.81,0.108,0.699
+Time of day,Random forest,0.124,0.095,0.156,0.81,0.108,0.699
+Seat-belt status,Logistic regression,0.137,0.108,0.17,0.899,0.145,0.578
+Seat-belt status,Random forest,0.137,0.108,0.17,0.899,0.144,0.581
+Time of day + seat-belt status,Logistic regression,0.184,0.138,0.238,0.873,0.146,0.555
+Time of day + seat-belt status,Random forest,0.183,0.138,0.237,0.886,0.145,0.569
+Direction + movement + time + belt status,Logistic regression,0.247,0.183,0.329,0.886,0.157,0.524
+Direction + movement + time + belt status,Random forest,0.293,0.216,0.4,0.873,0.165,0.492
+Direction + movement + Crash With + time + belt status,Logistic regression,0.317,0.233,0.416,0.924,0.173,0.496
+Direction + movement + Crash With + time + belt status,Random forest,0.277,0.211,0.373,0.899,0.172,0.486

@@ -57,6 +57,41 @@ def zones(prefix):
 
 
 extra = pd.concat([zones("SV"), zones("CP")], axis=1)
+
+# Incident time: binned into 4 groups (morning rush, midday, evening rush, night)
+incident_time = pd.to_datetime(
+    raw["Incident Time (24:00)"].astype("string").str.strip(),
+    format="%H:%M",
+    errors="coerce"
+)
+hour = incident_time.dt.hour
+extra["Time of day"] = np.select(
+    [
+        hour.between(7, 9),
+        hour.between(10, 15),
+        hour.between(16, 19),
+        hour.ge(20) | hour.le(6),
+    ],
+    ["Morning rush", "Midday", "Evening rush", "Night"],
+    default="Unknown"
+)
+
+# Seat-belt fields have different names/wording in the archive and current files.
+# Keep "No passengers" separate from "Not all belted"; unclear/missing reports stay Unknown.
+belt_raw = raw["SV Were All Passengers Belted?"].combine_first(
+    raw["Were All Passengers Belted?"]
+).fillna("").astype(str).str.strip().str.lower()
+
+extra["Passenger belt status"] = np.select(
+    [
+        belt_raw.str.contains("no passengers|no passenger", regex=True),
+        belt_raw.str.contains("not belted|no, see narrative|not all", regex=True),
+        belt_raw.str.contains("all belted|^yes$", regex=True),
+    ],
+    ["No passengers in subject vehicle", "Not all belted", "All belted"],
+    default="Unknown"
+)
+
 # what the other vehicle was doing right before the crash (e.g. proceeding straight, backing, parked)
 extra["CP movement"] = raw["CP Pre-Crash Movement"]
 # 1 if the company running the vehicle is Waymo
@@ -119,6 +154,10 @@ context_num, context_cat = ["Waymo", "Driverless (remote only)"], ["State"]
 # direction + movement = simplified + direction of impact + other vehicle's movement
 dir_move = (simplified_cat + ["CP movement"], simplified_num + direction)
 
+# time of day and seatbelts
+time_cat = ["Time of day"]
+belt_cat = ["Passenger belt status"]
+
 FEATURE_SETS = {  # name: (categorical columns, numeric columns)
     "Current features": current,
     "Simplified (speed bins, stopped, 1 bad-weather flag)": (simplified_cat, simplified_num),
@@ -129,6 +168,13 @@ FEATURE_SETS = {  # name: (categorical columns, numeric columns)
     "Direction + movement + number of impact points": (dir_move[0], dir_move[1] + impact_points),
     "Crash With only": (["Crash With"], []),
     "Direction + movement + Crash With": (dir_move[0] + ["Crash With"], dir_move[1]),
+    "Time of day": (time_cat, []),
+    "Seat-belt status": (belt_cat, []),
+    "Time of day + seat-belt status": (time_cat + belt_cat, []),
+    "Direction + movement + time + belt status":
+            (dir_move[0] + time_cat + belt_cat, dir_move[1]),
+    "Direction + movement + Crash With + time + belt status":
+        (dir_move[0] + ["Crash With"] + time_cat + belt_cat, dir_move[1]),
 }
 
 # models and the settings to try for each
