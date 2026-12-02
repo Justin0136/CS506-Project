@@ -71,5 +71,5 @@ Results from `scripts/train_models.py`. Models use the input prep in `scripts/mo
 
 ## File locations
 Code: `scripts/train_models.py`  
-Results: `results/models/model_results.csv`, `results/models/rf_feature_importance.csv`  
-Charts: `docs/figures/pr_curves.png`, `docs/figures/rf_feature_importance.png`
+Results: `results/models/model_results.csv`, `results/models/rf_feature_importance.csv`, `results/models/XGB_feature_importance.csv`  
+Charts: `docs/figures/pr_curves.png`, `docs/figures/rf_feature_importance.png`, `docs/figures/XGB_feature_importance.png`
