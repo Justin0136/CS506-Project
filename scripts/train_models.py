@@ -277,7 +277,7 @@ perm = permutation_importance(rf, test, test["Injury"], scoring="average_precisi
                               n_repeats=20, random_state=0)
 importance = pd.Series(perm.importances_mean, index=test.columns)
 importance = importance.drop(["Injury"]).loc[lambda x: x != 0].sort_values()
-importance.to_csv(results_folder / "rf_feature_importance.csv", header=["PR-AUC drop"])
+importance.to_csv(results_folder / "XGB_feature_importance.csv", header=["PR-AUC drop"])
 
 fig, ax = plt.subplots(figsize=(9, 5))
 ax.barh(importance.index, importance.values)

@@ -4,14 +4,14 @@ Results from `scripts/train_models.py`. Models use the input prep in `scripts/mo
 
 ## Setup
 
-- **Models:** baseline ("no injury"), logistic regression, and random forest, XGBoost each with and without Crash With. Both real models use class weighting because only about 10% of crashes involve an injury.
+- **Models:** baseline ("no injury"), logistic regression, and random forest, XGBoost each with and without Crash With. The three real models use class weighting because only about 10% of crashes involve an injury.
 - **Tuning:** trained on archives 2021–2024, settings picked by PR-AUC on 2025.
 - **Final test:** retrained on 2021–2025 and scored once on 2026 (850 crashes, 79 injuries).
 - **Metrics:** PR-AUC (main), ROC-AUC, and macro-F1 at a 50% cutoff. Because the test set has only 79 injuries, PR-AUC also has a 95% range from resampling the test crashes.
 
 ## Results 
 
-# (2025 validation set)
+### (2025 validation set)
 
 | Model | Crash With | Training PR-AUC | Validation PR-AUC |
 |---|---|---:|---:|
@@ -24,7 +24,7 @@ Results from `scripts/train_models.py`. Models use the input prep in `scripts/mo
 | Random forest | without | 0.814 | 0.208 |
 | XGBoost | without | 0.721 | 0.211 |
 
-# (2026 test set)
+### (2026 test set)
 
 | Model | Crash With | PR-AUC (95% range) | ROC-AUC | Macro-F1 |
 |---|---|---:|---:|---:|
@@ -54,7 +54,6 @@ Results from `scripts/train_models.py`. Models use the input prep in `scripts/mo
 - Each bar is how much PR-AUC drops on 2026 when that feature's values are shuffled; a bigger drop means the model relies on it more.
 - Crash With still strong, but only third for XGBoost and fourth for RF.
 - Some features have low magnitude, indicating that they may not be useful to the model, but are different between the 2.
-- Crash With 
 
 ## Analysis
 
