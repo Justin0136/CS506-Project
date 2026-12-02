@@ -49,7 +49,7 @@ Results from `scripts/train_models.py`. Models use the input prep in `scripts/mo
 ### Feature importance
 
 ![Random forest feature importance](figures/rf_feature_importance.png)
-![XGBoost feature importance](figures/rf_feature_importance.png)
+![XGBoost feature importance](figures/XGB_feature_importance.png)
 
 - Each bar is how much PR-AUC drops on 2026 when that feature's values are shuffled; a bigger drop means the model relies on it more.
 - Crash With still strong, but only third for XGBoost and fourth for RF.
