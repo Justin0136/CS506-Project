@@ -164,7 +164,8 @@ for with_cp in [True, False]:
             "training PR-AUC": train_pr,
             "validation PR-AUC": val_pr
         })
-
+        print(f"{name} ({label}) - best setting: {best[0]}, training PR-AUC: {train_pr:.3f}, validation PR-AUC: {val_pr:.3f}")
+        
         # 2. retrain on 2021-2025 with that setting, score once on 2026
             # See comments above make_model_for_training() but TLDR: this is for XGBoost, other models are unaffected
         final_model = make_model_for_training(name, make_model, best[0], train_val["Injury"])
@@ -268,3 +269,21 @@ ax.set_xlabel("Drop in PR-AUC when the feature is shuffled")
 fig.tight_layout()
 fig.savefig(fig_folder / "rf_feature_importance.png", dpi=150)
 print("\nsaved results/models/, docs/figures/pr_curves.png, docs/figures/rf_feature_importance.png")
+
+# XGB feature importance (with Crash With), measured on 2026:
+# how much PR-AUC drops when one feature's values are shuffled
+rf = fitted[("XGBoost", "with Crash With")]
+perm = permutation_importance(rf, test, test["Injury"], scoring="average_precision",
+                              n_repeats=20, random_state=0)
+importance = pd.Series(perm.importances_mean, index=test.columns)
+importance = importance.drop(["Injury"]).loc[lambda x: x != 0].sort_values()
+importance.to_csv(results_folder / "rf_feature_importance.csv", header=["PR-AUC drop"])
+
+fig, ax = plt.subplots(figsize=(9, 5))
+ax.barh(importance.index, importance.values)
+ax.axvline(0, color="gray", linewidth=1)
+ax.set_title("XGBoost feature importance on 2026 (with Crash With)")
+ax.set_xlabel("Drop in PR-AUC when the feature is shuffled")
+fig.tight_layout()
+fig.savefig(fig_folder / "XGB_feature_importance.png", dpi=150)
+print("\nsaved results/models/, docs/figures/pr_curves.png, docs/figures/XGB_feature_importance.png")

@@ -6,22 +6,25 @@ from sklearn.preprocessing import OneHotEncoder
 # features used by injury models
 # left out incident year since every 2026 test would have a year the model was not trained on
 categorical_features = [
-    "Crash With",
+    "Crash With group",
     "Roadway Type",
     "SV Pre-Crash Movement",
+    "CP movement",
 ]
 
 numerical_features = [
     "SV Precrash Speed (MPH)",
-    "Weather - Clear",
-    "Weather - Cloudy",
-    "Weather - Rain",
-    "Weather - Severe Wind",
-    "Weather - Snow",
-    "Weather - Fog/Smoke/Haze Combined",
-    "Wet Surface",
-    "Model Year",
-    "Vehicle Age"
+    "SV front",
+    "SV rear",
+    "SV side",
+    "CP front",
+    "CP rear",
+    "CP side",
+    "Occupied",
+    "Stopped",
+    "Head-on",
+    "Side impact",
+    "Rear-ended while stopped",
 ]
 
 # encode features inside model pipeline so it only learns from training data
@@ -30,7 +33,7 @@ numerical_features = [
 def build_preprocessor(with_crash_partner=True):
     categorical = categorical_features
     if not with_crash_partner:
-        categorical = [col for col in categorical_features if col != "Crash With"]
+        categorical = [col for col in categorical_features if col != "Crash With group"]
  
     # Fill missing values with "Unknown" and group categories with fewer than 10 crashes
     categorical_steps = Pipeline([
