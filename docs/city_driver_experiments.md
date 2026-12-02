@@ -1,10 +1,6 @@
 # City and Driver / Operator Type feature experiment
 
-**Author:** Yangkai (Logan) Zhou
-
-## What I did
-
-I started from the direction-of-impact + other-vehicle-movement features (`DIR_MOVE` in `scripts/injury_features.py`) and added time of day and seat-belt status. Matthew has also looked at these two features, but his code was not available locally, so I built both from the raw fields myself. On top of that base, I tested **City** and the full **Driver / Operator Type**, each with and without **Crash With**:
+started from the direction-of-impact + other-vehicle-movement features (`DIR_MOVE` in `scripts/injury_features.py`) and added time of day and seat-belt status. On top of that base, I tested **City** and the full **Driver / Operator Type**, each with and without **Crash With**:
 
 | # | Feature configuration |
 |---|---|
