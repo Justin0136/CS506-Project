@@ -8,6 +8,7 @@ Prepared the cleaned ADS dataset for training and testing the injury prediction 
 - Split the data by year: train on 2021–2024, validate on 2025, and test on 2026.
 - Checked that no crash appears in more than one split.
 - Built a shared encoding step for the models, with an option to leave out Crash With.
+- After the November check-in, added occupancy, direction of impact, the other vehicle's movement, speed groups and grouped Crash With to the splits (see `docs/ensemble_model.md`).
 
 ## Results
 
@@ -29,8 +30,8 @@ Removing Crash With lowered the score noticeably, so what the vehicle hit carrie
 
 - 2026 data only goes through August, so the test set is a partial year.
 - 21 vehicles had a model year newer than the crash date, so their vehicle age was set to 0.
-- Vehicle age is low across the dataset (median 1 year), so it may not be a strong predictor.
-- Decide whether to retrain on 2021–2025 before the final 2026 test.
+- Vehicle age is low across the dataset (median 1 year) and didn't help predictions, so it was dropped from the model features after the November check-in (still in the splits for the time trend analysis).
+- Models are retrained on 2021–2025 before the final 2026 test.
 
 ## File locations
 

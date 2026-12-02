@@ -1,0 +1,13 @@
+Crash With group,Occupied,mean,size
+big vehicle,empty,0.0,112
+big vehicle,occupied,0.071,98
+car,empty,0.025,590
+car,occupied,0.155,853
+motorcycle,empty,0.333,9
+motorcycle,occupied,0.25,20
+object,empty,0.0,37
+object,occupied,0.067,60
+other,empty,0.053,76
+other,occupied,0.045,110
+person,empty,0.375,16
+person,occupied,0.488,43

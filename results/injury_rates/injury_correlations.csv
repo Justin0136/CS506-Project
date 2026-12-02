@@ -1,0 +1,14 @@
+feature,link strength (Cramer's V),p-value,share with most common value,lowest injury rate,highest injury rate
+Crash With group,0.237,0.0,0.71,3% (big vehicle),46% (person)
+Occupied,0.187,0.0,0.58,3% (0.0),15% (1.0)
+CP movement,0.174,0.0,0.4,3% (Backing),15% (Stopped)
+Vehicle Age,0.122,0.0004,0.47,8% (4.0),24% (6.0)
+SV Pre-Crash Movement,0.117,0.0234,0.46,5% (Parked),"21% (Other, see Narrative)"
+Roadway Type,0.098,0.0016,0.59,3% (Parking Lot),13% (Intersection)
+Speed bin,0.071,0.0387,0.57,8% (0),14% (11-25)
+Side impact,0.059,0.0075,0.67,7% (1),11% (0)
+Head-on,0.047,0.0326,0.94,10% (0),16% (1)
+Weather - Clear,0.025,0.2579,0.79,8% (0),10% (1)
+Weather - Rain,0.016,0.4808,0.96,7% (1),10% (0)
+Wet Surface,0.013,0.8327,0.95,10% (0.0),11% (1.0)
+Rear-ended while stopped,0.012,0.5755,0.61,9% (1),10% (0)

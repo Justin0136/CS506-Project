@@ -1,0 +1,25 @@
+features,idea,PR-AUC 2024,PR-AUC 2025,PR-AUC 2026 (test),beats current on both validation years
+with Crash With,Current ensemble,0.304,0.264,0.352,False
+with Crash With,Stacking (logistic regression on top),0.304,0.266,0.329,False
+with Crash With,Logistic + linear regression -> random forest,0.301,0.238,0.308,False
+with Crash With,Weight recent years (x1.5),0.304,0.259,0.311,False
+with Crash With,Weight recent years (x2),0.322,0.249,0.304,False
+with Crash With,Train on last 2 years only,0.317,0.244,0.296,False
+with Crash With,Monotonic constraints (gradient boosting),0.288,0.264,0.341,False
+with Crash With,Separate models for empty / occupied,0.314,0.249,0.375,False
+with Crash With,Add narrative text before contact,0.309,0.273,0.318,True
+with Crash With,Add time of day,0.294,0.258,0.393,False
+with Crash With,Add seat-belt status,0.306,0.244,0.327,False
+with Crash With,Add time of day + seat-belt status,0.308,0.24,0.388,False
+without Crash With,Current ensemble,0.226,0.192,0.265,False
+without Crash With,Stacking (logistic regression on top),0.238,0.203,0.276,True
+without Crash With,Logistic + linear regression -> random forest,0.169,0.149,0.22,False
+without Crash With,Weight recent years (x1.5),0.198,0.189,0.269,False
+without Crash With,Weight recent years (x2),0.202,0.191,0.266,False
+without Crash With,Train on last 2 years only,0.226,0.2,0.254,False
+without Crash With,Monotonic constraints (gradient boosting),0.212,0.195,0.273,False
+without Crash With,Separate models for empty / occupied,0.233,0.185,0.295,False
+without Crash With,Add narrative text before contact,0.216,0.228,0.278,False
+without Crash With,Add time of day,0.187,0.185,0.293,False
+without Crash With,Add seat-belt status,0.221,0.189,0.269,False
+without Crash With,Add time of day + seat-belt status,0.209,0.179,0.298,False
