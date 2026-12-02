@@ -1,0 +1,493 @@
+config,encoded column (2021-2025 fit)
+Dir + move + time + belt + City,cat__Roadway Type_Highway / Freeway
+Dir + move + time + belt + City,cat__Roadway Type_Intersection
+Dir + move + time + belt + City,cat__Roadway Type_Parking Lot
+Dir + move + time + belt + City,cat__Roadway Type_Street
+Dir + move + time + belt + City,cat__Roadway Type_infrequent_sklearn
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Backing
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Changing Lanes
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Lane / Road Departure
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Making Left Turn
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Making Right Turn
+Dir + move + time + belt + City,"cat__SV Pre-Crash Movement_Other, see Narrative"
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Parked
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Proceeding Straight
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_Stopped
+Dir + move + time + belt + City,cat__SV Pre-Crash Movement_infrequent_sklearn
+Dir + move + time + belt + City,cat__Speed bin_0
+Dir + move + time + belt + City,cat__Speed bin_1-10
+Dir + move + time + belt + City,cat__Speed bin_11-25
+Dir + move + time + belt + City,cat__Speed bin_26+
+Dir + move + time + belt + City,cat__Speed bin_infrequent_sklearn
+Dir + move + time + belt + City,cat__CP movement_Backing
+Dir + move + time + belt + City,cat__CP movement_Changing Lanes
+Dir + move + time + belt + City,cat__CP movement_Crossing into Opposing Lane
+Dir + move + time + belt + City,cat__CP movement_Entering Traffic
+Dir + move + time + belt + City,cat__CP movement_Lane / Road Departure
+Dir + move + time + belt + City,cat__CP movement_Making Left Turn
+Dir + move + time + belt + City,cat__CP movement_Making Right Turn
+Dir + move + time + belt + City,"cat__CP movement_Other, see Narrative"
+Dir + move + time + belt + City,cat__CP movement_Parked
+Dir + move + time + belt + City,cat__CP movement_Parking Maneuver
+Dir + move + time + belt + City,cat__CP movement_Passing
+Dir + move + time + belt + City,cat__CP movement_Proceeding Straight
+Dir + move + time + belt + City,cat__CP movement_Stopped
+Dir + move + time + belt + City,cat__CP movement_Traveling Wrong Way
+Dir + move + time + belt + City,cat__CP movement_Unknown
+Dir + move + time + belt + City,cat__CP movement_infrequent_sklearn
+Dir + move + time + belt + City,cat__Time of day_00-06
+Dir + move + time + belt + City,cat__Time of day_06-12
+Dir + move + time + belt + City,cat__Time of day_12-18
+Dir + move + time + belt + City,cat__Time of day_18-24
+Dir + move + time + belt + City,cat__Time of day_infrequent_sklearn
+Dir + move + time + belt + City,cat__Belt status_No passengers
+Dir + move + time + belt + City,"cat__Belt status_Passengers, all belted"
+Dir + move + time + belt + City,"cat__Belt status_Passengers, not all belted"
+Dir + move + time + belt + City,cat__Belt status_infrequent_sklearn
+Dir + move + time + belt + City,cat__City_Atlanta
+Dir + move + time + belt + City,cat__City_Austin
+Dir + move + time + belt + City,cat__City_Chandler
+Dir + move + time + belt + City,cat__City_Culver City
+Dir + move + time + belt + City,cat__City_Houston
+Dir + move + time + belt + City,cat__City_Inglewood
+Dir + move + time + belt + City,cat__City_Las Vegas
+Dir + move + time + belt + City,cat__City_Los Angeles
+Dir + move + time + belt + City,cat__City_Mesa
+Dir + move + time + belt + City,cat__City_Miami
+Dir + move + time + belt + City,cat__City_Mountain View
+Dir + move + time + belt + City,cat__City_Paradise
+Dir + move + time + belt + City,cat__City_Phoenix
+Dir + move + time + belt + City,cat__City_San Francisco
+Dir + move + time + belt + City,cat__City_Santa Monica
+Dir + move + time + belt + City,cat__City_Scottsdale
+Dir + move + time + belt + City,cat__City_Tempe
+Dir + move + time + belt + City,cat__City_West Hollywood
+Dir + move + time + belt + City,cat__City_infrequent_sklearn
+Dir + move + time + belt + City,num__Stopped
+Dir + move + time + belt + City,num__Bad weather
+Dir + move + time + belt + City,num__Wet Surface
+Dir + move + time + belt + City,num__SV front
+Dir + move + time + belt + City,num__SV rear
+Dir + move + time + belt + City,num__SV side
+Dir + move + time + belt + City,num__CP front
+Dir + move + time + belt + City,num__CP rear
+Dir + move + time + belt + City,num__CP side
+Dir + move + time + belt + City,num__Rear-ended while stopped
+Dir + move + time + belt + City,num__Head-on
+Dir + move + time + belt + City,num__Side impact
+Dir + move + time + belt + City,num__Hour sin
+Dir + move + time + belt + City,num__Hour cos
+Dir + move + time + belt + Driver,cat__Roadway Type_Highway / Freeway
+Dir + move + time + belt + Driver,cat__Roadway Type_Intersection
+Dir + move + time + belt + Driver,cat__Roadway Type_Parking Lot
+Dir + move + time + belt + Driver,cat__Roadway Type_Street
+Dir + move + time + belt + Driver,cat__Roadway Type_infrequent_sklearn
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Backing
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Changing Lanes
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Lane / Road Departure
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Making Left Turn
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Making Right Turn
+Dir + move + time + belt + Driver,"cat__SV Pre-Crash Movement_Other, see Narrative"
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Parked
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Proceeding Straight
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_Stopped
+Dir + move + time + belt + Driver,cat__SV Pre-Crash Movement_infrequent_sklearn
+Dir + move + time + belt + Driver,cat__Speed bin_0
+Dir + move + time + belt + Driver,cat__Speed bin_1-10
+Dir + move + time + belt + Driver,cat__Speed bin_11-25
+Dir + move + time + belt + Driver,cat__Speed bin_26+
+Dir + move + time + belt + Driver,cat__Speed bin_infrequent_sklearn
+Dir + move + time + belt + Driver,cat__CP movement_Backing
+Dir + move + time + belt + Driver,cat__CP movement_Changing Lanes
+Dir + move + time + belt + Driver,cat__CP movement_Crossing into Opposing Lane
+Dir + move + time + belt + Driver,cat__CP movement_Entering Traffic
+Dir + move + time + belt + Driver,cat__CP movement_Lane / Road Departure
+Dir + move + time + belt + Driver,cat__CP movement_Making Left Turn
+Dir + move + time + belt + Driver,cat__CP movement_Making Right Turn
+Dir + move + time + belt + Driver,"cat__CP movement_Other, see Narrative"
+Dir + move + time + belt + Driver,cat__CP movement_Parked
+Dir + move + time + belt + Driver,cat__CP movement_Parking Maneuver
+Dir + move + time + belt + Driver,cat__CP movement_Passing
+Dir + move + time + belt + Driver,cat__CP movement_Proceeding Straight
+Dir + move + time + belt + Driver,cat__CP movement_Stopped
+Dir + move + time + belt + Driver,cat__CP movement_Traveling Wrong Way
+Dir + move + time + belt + Driver,cat__CP movement_Unknown
+Dir + move + time + belt + Driver,cat__CP movement_infrequent_sklearn
+Dir + move + time + belt + Driver,cat__Time of day_00-06
+Dir + move + time + belt + Driver,cat__Time of day_06-12
+Dir + move + time + belt + Driver,cat__Time of day_12-18
+Dir + move + time + belt + Driver,cat__Time of day_18-24
+Dir + move + time + belt + Driver,cat__Time of day_infrequent_sklearn
+Dir + move + time + belt + Driver,cat__Belt status_No passengers
+Dir + move + time + belt + Driver,"cat__Belt status_Passengers, all belted"
+Dir + move + time + belt + Driver,"cat__Belt status_Passengers, not all belted"
+Dir + move + time + belt + Driver,cat__Belt status_infrequent_sklearn
+Dir + move + time + belt + Driver,cat__Driver / Operator Type_In-Vehicle (Commercial / Test)
+Dir + move + time + belt + Driver,cat__Driver / Operator Type_In-Vehicle and Remote (Commercial / Test)
+Dir + move + time + belt + Driver,cat__Driver / Operator Type_None
+Dir + move + time + belt + Driver,cat__Driver / Operator Type_Remote (Commercial / Test)
+Dir + move + time + belt + Driver,cat__Driver / Operator Type_infrequent_sklearn
+Dir + move + time + belt + Driver,num__Stopped
+Dir + move + time + belt + Driver,num__Bad weather
+Dir + move + time + belt + Driver,num__Wet Surface
+Dir + move + time + belt + Driver,num__SV front
+Dir + move + time + belt + Driver,num__SV rear
+Dir + move + time + belt + Driver,num__SV side
+Dir + move + time + belt + Driver,num__CP front
+Dir + move + time + belt + Driver,num__CP rear
+Dir + move + time + belt + Driver,num__CP side
+Dir + move + time + belt + Driver,num__Rear-ended while stopped
+Dir + move + time + belt + Driver,num__Head-on
+Dir + move + time + belt + Driver,num__Side impact
+Dir + move + time + belt + Driver,num__Hour sin
+Dir + move + time + belt + Driver,num__Hour cos
+Dir + move + time + belt + City + Driver,cat__Roadway Type_Highway / Freeway
+Dir + move + time + belt + City + Driver,cat__Roadway Type_Intersection
+Dir + move + time + belt + City + Driver,cat__Roadway Type_Parking Lot
+Dir + move + time + belt + City + Driver,cat__Roadway Type_Street
+Dir + move + time + belt + City + Driver,cat__Roadway Type_infrequent_sklearn
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Backing
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Changing Lanes
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Lane / Road Departure
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Making Left Turn
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Making Right Turn
+Dir + move + time + belt + City + Driver,"cat__SV Pre-Crash Movement_Other, see Narrative"
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Parked
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Proceeding Straight
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_Stopped
+Dir + move + time + belt + City + Driver,cat__SV Pre-Crash Movement_infrequent_sklearn
+Dir + move + time + belt + City + Driver,cat__Speed bin_0
+Dir + move + time + belt + City + Driver,cat__Speed bin_1-10
+Dir + move + time + belt + City + Driver,cat__Speed bin_11-25
+Dir + move + time + belt + City + Driver,cat__Speed bin_26+
+Dir + move + time + belt + City + Driver,cat__Speed bin_infrequent_sklearn
+Dir + move + time + belt + City + Driver,cat__CP movement_Backing
+Dir + move + time + belt + City + Driver,cat__CP movement_Changing Lanes
+Dir + move + time + belt + City + Driver,cat__CP movement_Crossing into Opposing Lane
+Dir + move + time + belt + City + Driver,cat__CP movement_Entering Traffic
+Dir + move + time + belt + City + Driver,cat__CP movement_Lane / Road Departure
+Dir + move + time + belt + City + Driver,cat__CP movement_Making Left Turn
+Dir + move + time + belt + City + Driver,cat__CP movement_Making Right Turn
+Dir + move + time + belt + City + Driver,"cat__CP movement_Other, see Narrative"
+Dir + move + time + belt + City + Driver,cat__CP movement_Parked
+Dir + move + time + belt + City + Driver,cat__CP movement_Parking Maneuver
+Dir + move + time + belt + City + Driver,cat__CP movement_Passing
+Dir + move + time + belt + City + Driver,cat__CP movement_Proceeding Straight
+Dir + move + time + belt + City + Driver,cat__CP movement_Stopped
+Dir + move + time + belt + City + Driver,cat__CP movement_Traveling Wrong Way
+Dir + move + time + belt + City + Driver,cat__CP movement_Unknown
+Dir + move + time + belt + City + Driver,cat__CP movement_infrequent_sklearn
+Dir + move + time + belt + City + Driver,cat__Time of day_00-06
+Dir + move + time + belt + City + Driver,cat__Time of day_06-12
+Dir + move + time + belt + City + Driver,cat__Time of day_12-18
+Dir + move + time + belt + City + Driver,cat__Time of day_18-24
+Dir + move + time + belt + City + Driver,cat__Time of day_infrequent_sklearn
+Dir + move + time + belt + City + Driver,cat__Belt status_No passengers
+Dir + move + time + belt + City + Driver,"cat__Belt status_Passengers, all belted"
+Dir + move + time + belt + City + Driver,"cat__Belt status_Passengers, not all belted"
+Dir + move + time + belt + City + Driver,cat__Belt status_infrequent_sklearn
+Dir + move + time + belt + City + Driver,cat__City_Atlanta
+Dir + move + time + belt + City + Driver,cat__City_Austin
+Dir + move + time + belt + City + Driver,cat__City_Chandler
+Dir + move + time + belt + City + Driver,cat__City_Culver City
+Dir + move + time + belt + City + Driver,cat__City_Houston
+Dir + move + time + belt + City + Driver,cat__City_Inglewood
+Dir + move + time + belt + City + Driver,cat__City_Las Vegas
+Dir + move + time + belt + City + Driver,cat__City_Los Angeles
+Dir + move + time + belt + City + Driver,cat__City_Mesa
+Dir + move + time + belt + City + Driver,cat__City_Miami
+Dir + move + time + belt + City + Driver,cat__City_Mountain View
+Dir + move + time + belt + City + Driver,cat__City_Paradise
+Dir + move + time + belt + City + Driver,cat__City_Phoenix
+Dir + move + time + belt + City + Driver,cat__City_San Francisco
+Dir + move + time + belt + City + Driver,cat__City_Santa Monica
+Dir + move + time + belt + City + Driver,cat__City_Scottsdale
+Dir + move + time + belt + City + Driver,cat__City_Tempe
+Dir + move + time + belt + City + Driver,cat__City_West Hollywood
+Dir + move + time + belt + City + Driver,cat__City_infrequent_sklearn
+Dir + move + time + belt + City + Driver,cat__Driver / Operator Type_In-Vehicle (Commercial / Test)
+Dir + move + time + belt + City + Driver,cat__Driver / Operator Type_In-Vehicle and Remote (Commercial / Test)
+Dir + move + time + belt + City + Driver,cat__Driver / Operator Type_None
+Dir + move + time + belt + City + Driver,cat__Driver / Operator Type_Remote (Commercial / Test)
+Dir + move + time + belt + City + Driver,cat__Driver / Operator Type_infrequent_sklearn
+Dir + move + time + belt + City + Driver,num__Stopped
+Dir + move + time + belt + City + Driver,num__Bad weather
+Dir + move + time + belt + City + Driver,num__Wet Surface
+Dir + move + time + belt + City + Driver,num__SV front
+Dir + move + time + belt + City + Driver,num__SV rear
+Dir + move + time + belt + City + Driver,num__SV side
+Dir + move + time + belt + City + Driver,num__CP front
+Dir + move + time + belt + City + Driver,num__CP rear
+Dir + move + time + belt + City + Driver,num__CP side
+Dir + move + time + belt + City + Driver,num__Rear-ended while stopped
+Dir + move + time + belt + City + Driver,num__Head-on
+Dir + move + time + belt + City + Driver,num__Side impact
+Dir + move + time + belt + City + Driver,num__Hour sin
+Dir + move + time + belt + City + Driver,num__Hour cos
+Dir + move + time + belt + City + Crash With,cat__Roadway Type_Highway / Freeway
+Dir + move + time + belt + City + Crash With,cat__Roadway Type_Intersection
+Dir + move + time + belt + City + Crash With,cat__Roadway Type_Parking Lot
+Dir + move + time + belt + City + Crash With,cat__Roadway Type_Street
+Dir + move + time + belt + City + Crash With,cat__Roadway Type_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Backing
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Changing Lanes
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Lane / Road Departure
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Making Left Turn
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Making Right Turn
+Dir + move + time + belt + City + Crash With,"cat__SV Pre-Crash Movement_Other, see Narrative"
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Parked
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Proceeding Straight
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_Stopped
+Dir + move + time + belt + City + Crash With,cat__SV Pre-Crash Movement_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,cat__Speed bin_0
+Dir + move + time + belt + City + Crash With,cat__Speed bin_1-10
+Dir + move + time + belt + City + Crash With,cat__Speed bin_11-25
+Dir + move + time + belt + City + Crash With,cat__Speed bin_26+
+Dir + move + time + belt + City + Crash With,cat__Speed bin_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,cat__CP movement_Backing
+Dir + move + time + belt + City + Crash With,cat__CP movement_Changing Lanes
+Dir + move + time + belt + City + Crash With,cat__CP movement_Crossing into Opposing Lane
+Dir + move + time + belt + City + Crash With,cat__CP movement_Entering Traffic
+Dir + move + time + belt + City + Crash With,cat__CP movement_Lane / Road Departure
+Dir + move + time + belt + City + Crash With,cat__CP movement_Making Left Turn
+Dir + move + time + belt + City + Crash With,cat__CP movement_Making Right Turn
+Dir + move + time + belt + City + Crash With,"cat__CP movement_Other, see Narrative"
+Dir + move + time + belt + City + Crash With,cat__CP movement_Parked
+Dir + move + time + belt + City + Crash With,cat__CP movement_Parking Maneuver
+Dir + move + time + belt + City + Crash With,cat__CP movement_Passing
+Dir + move + time + belt + City + Crash With,cat__CP movement_Proceeding Straight
+Dir + move + time + belt + City + Crash With,cat__CP movement_Stopped
+Dir + move + time + belt + City + Crash With,cat__CP movement_Traveling Wrong Way
+Dir + move + time + belt + City + Crash With,cat__CP movement_Unknown
+Dir + move + time + belt + City + Crash With,cat__CP movement_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,cat__Time of day_00-06
+Dir + move + time + belt + City + Crash With,cat__Time of day_06-12
+Dir + move + time + belt + City + Crash With,cat__Time of day_12-18
+Dir + move + time + belt + City + Crash With,cat__Time of day_18-24
+Dir + move + time + belt + City + Crash With,cat__Time of day_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,cat__Belt status_No passengers
+Dir + move + time + belt + City + Crash With,"cat__Belt status_Passengers, all belted"
+Dir + move + time + belt + City + Crash With,"cat__Belt status_Passengers, not all belted"
+Dir + move + time + belt + City + Crash With,cat__Belt status_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,cat__City_Atlanta
+Dir + move + time + belt + City + Crash With,cat__City_Austin
+Dir + move + time + belt + City + Crash With,cat__City_Chandler
+Dir + move + time + belt + City + Crash With,cat__City_Culver City
+Dir + move + time + belt + City + Crash With,cat__City_Houston
+Dir + move + time + belt + City + Crash With,cat__City_Inglewood
+Dir + move + time + belt + City + Crash With,cat__City_Las Vegas
+Dir + move + time + belt + City + Crash With,cat__City_Los Angeles
+Dir + move + time + belt + City + Crash With,cat__City_Mesa
+Dir + move + time + belt + City + Crash With,cat__City_Miami
+Dir + move + time + belt + City + Crash With,cat__City_Mountain View
+Dir + move + time + belt + City + Crash With,cat__City_Paradise
+Dir + move + time + belt + City + Crash With,cat__City_Phoenix
+Dir + move + time + belt + City + Crash With,cat__City_San Francisco
+Dir + move + time + belt + City + Crash With,cat__City_Santa Monica
+Dir + move + time + belt + City + Crash With,cat__City_Scottsdale
+Dir + move + time + belt + City + Crash With,cat__City_Tempe
+Dir + move + time + belt + City + Crash With,cat__City_West Hollywood
+Dir + move + time + belt + City + Crash With,cat__City_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,cat__Crash With_Animal
+Dir + move + time + belt + City + Crash With,cat__Crash With_Bus
+Dir + move + time + belt + City + Crash With,cat__Crash With_First Responder Vehicle
+Dir + move + time + belt + City + Crash With,cat__Crash With_Heavy Truck
+Dir + move + time + belt + City + Crash With,cat__Crash With_Motorcycle
+Dir + move + time + belt + City + Crash With,cat__Crash With_Non-Motorist: Cyclist
+Dir + move + time + belt + City + Crash With,cat__Crash With_Non-Motorist: Other
+Dir + move + time + belt + City + Crash With,cat__Crash With_Other Fixed Object
+Dir + move + time + belt + City + Crash With,"cat__Crash With_Other, see Narrative"
+Dir + move + time + belt + City + Crash With,cat__Crash With_Passenger Car
+Dir + move + time + belt + City + Crash With,cat__Crash With_Pickup Truck
+Dir + move + time + belt + City + Crash With,cat__Crash With_SUV
+Dir + move + time + belt + City + Crash With,cat__Crash With_Van
+Dir + move + time + belt + City + Crash With,cat__Crash With_infrequent_sklearn
+Dir + move + time + belt + City + Crash With,num__Stopped
+Dir + move + time + belt + City + Crash With,num__Bad weather
+Dir + move + time + belt + City + Crash With,num__Wet Surface
+Dir + move + time + belt + City + Crash With,num__SV front
+Dir + move + time + belt + City + Crash With,num__SV rear
+Dir + move + time + belt + City + Crash With,num__SV side
+Dir + move + time + belt + City + Crash With,num__CP front
+Dir + move + time + belt + City + Crash With,num__CP rear
+Dir + move + time + belt + City + Crash With,num__CP side
+Dir + move + time + belt + City + Crash With,num__Rear-ended while stopped
+Dir + move + time + belt + City + Crash With,num__Head-on
+Dir + move + time + belt + City + Crash With,num__Side impact
+Dir + move + time + belt + City + Crash With,num__Hour sin
+Dir + move + time + belt + City + Crash With,num__Hour cos
+Dir + move + time + belt + Driver + Crash With,cat__Roadway Type_Highway / Freeway
+Dir + move + time + belt + Driver + Crash With,cat__Roadway Type_Intersection
+Dir + move + time + belt + Driver + Crash With,cat__Roadway Type_Parking Lot
+Dir + move + time + belt + Driver + Crash With,cat__Roadway Type_Street
+Dir + move + time + belt + Driver + Crash With,cat__Roadway Type_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Backing
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Changing Lanes
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Lane / Road Departure
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Making Left Turn
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Making Right Turn
+Dir + move + time + belt + Driver + Crash With,"cat__SV Pre-Crash Movement_Other, see Narrative"
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Parked
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Proceeding Straight
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_Stopped
+Dir + move + time + belt + Driver + Crash With,cat__SV Pre-Crash Movement_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,cat__Speed bin_0
+Dir + move + time + belt + Driver + Crash With,cat__Speed bin_1-10
+Dir + move + time + belt + Driver + Crash With,cat__Speed bin_11-25
+Dir + move + time + belt + Driver + Crash With,cat__Speed bin_26+
+Dir + move + time + belt + Driver + Crash With,cat__Speed bin_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Backing
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Changing Lanes
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Crossing into Opposing Lane
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Entering Traffic
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Lane / Road Departure
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Making Left Turn
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Making Right Turn
+Dir + move + time + belt + Driver + Crash With,"cat__CP movement_Other, see Narrative"
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Parked
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Parking Maneuver
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Passing
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Proceeding Straight
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Stopped
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Traveling Wrong Way
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_Unknown
+Dir + move + time + belt + Driver + Crash With,cat__CP movement_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,cat__Time of day_00-06
+Dir + move + time + belt + Driver + Crash With,cat__Time of day_06-12
+Dir + move + time + belt + Driver + Crash With,cat__Time of day_12-18
+Dir + move + time + belt + Driver + Crash With,cat__Time of day_18-24
+Dir + move + time + belt + Driver + Crash With,cat__Time of day_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,cat__Belt status_No passengers
+Dir + move + time + belt + Driver + Crash With,"cat__Belt status_Passengers, all belted"
+Dir + move + time + belt + Driver + Crash With,"cat__Belt status_Passengers, not all belted"
+Dir + move + time + belt + Driver + Crash With,cat__Belt status_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,cat__Driver / Operator Type_In-Vehicle (Commercial / Test)
+Dir + move + time + belt + Driver + Crash With,cat__Driver / Operator Type_In-Vehicle and Remote (Commercial / Test)
+Dir + move + time + belt + Driver + Crash With,cat__Driver / Operator Type_None
+Dir + move + time + belt + Driver + Crash With,cat__Driver / Operator Type_Remote (Commercial / Test)
+Dir + move + time + belt + Driver + Crash With,cat__Driver / Operator Type_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Animal
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Bus
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_First Responder Vehicle
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Heavy Truck
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Motorcycle
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Non-Motorist: Cyclist
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Non-Motorist: Other
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Other Fixed Object
+Dir + move + time + belt + Driver + Crash With,"cat__Crash With_Other, see Narrative"
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Passenger Car
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Pickup Truck
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_SUV
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_Van
+Dir + move + time + belt + Driver + Crash With,cat__Crash With_infrequent_sklearn
+Dir + move + time + belt + Driver + Crash With,num__Stopped
+Dir + move + time + belt + Driver + Crash With,num__Bad weather
+Dir + move + time + belt + Driver + Crash With,num__Wet Surface
+Dir + move + time + belt + Driver + Crash With,num__SV front
+Dir + move + time + belt + Driver + Crash With,num__SV rear
+Dir + move + time + belt + Driver + Crash With,num__SV side
+Dir + move + time + belt + Driver + Crash With,num__CP front
+Dir + move + time + belt + Driver + Crash With,num__CP rear
+Dir + move + time + belt + Driver + Crash With,num__CP side
+Dir + move + time + belt + Driver + Crash With,num__Rear-ended while stopped
+Dir + move + time + belt + Driver + Crash With,num__Head-on
+Dir + move + time + belt + Driver + Crash With,num__Side impact
+Dir + move + time + belt + Driver + Crash With,num__Hour sin
+Dir + move + time + belt + Driver + Crash With,num__Hour cos
+Dir + move + time + belt + City + Driver + Crash With,cat__Roadway Type_Highway / Freeway
+Dir + move + time + belt + City + Driver + Crash With,cat__Roadway Type_Intersection
+Dir + move + time + belt + City + Driver + Crash With,cat__Roadway Type_Parking Lot
+Dir + move + time + belt + City + Driver + Crash With,cat__Roadway Type_Street
+Dir + move + time + belt + City + Driver + Crash With,cat__Roadway Type_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Backing
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Changing Lanes
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Lane / Road Departure
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Making Left Turn
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Making Right Turn
+Dir + move + time + belt + City + Driver + Crash With,"cat__SV Pre-Crash Movement_Other, see Narrative"
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Parked
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Proceeding Straight
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_Stopped
+Dir + move + time + belt + City + Driver + Crash With,cat__SV Pre-Crash Movement_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__Speed bin_0
+Dir + move + time + belt + City + Driver + Crash With,cat__Speed bin_1-10
+Dir + move + time + belt + City + Driver + Crash With,cat__Speed bin_11-25
+Dir + move + time + belt + City + Driver + Crash With,cat__Speed bin_26+
+Dir + move + time + belt + City + Driver + Crash With,cat__Speed bin_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Backing
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Changing Lanes
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Crossing into Opposing Lane
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Entering Traffic
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Lane / Road Departure
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Making Left Turn
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Making Right Turn
+Dir + move + time + belt + City + Driver + Crash With,"cat__CP movement_Other, see Narrative"
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Parked
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Parking Maneuver
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Passing
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Proceeding Straight
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Stopped
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Traveling Wrong Way
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_Unknown
+Dir + move + time + belt + City + Driver + Crash With,cat__CP movement_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__Time of day_00-06
+Dir + move + time + belt + City + Driver + Crash With,cat__Time of day_06-12
+Dir + move + time + belt + City + Driver + Crash With,cat__Time of day_12-18
+Dir + move + time + belt + City + Driver + Crash With,cat__Time of day_18-24
+Dir + move + time + belt + City + Driver + Crash With,cat__Time of day_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__Belt status_No passengers
+Dir + move + time + belt + City + Driver + Crash With,"cat__Belt status_Passengers, all belted"
+Dir + move + time + belt + City + Driver + Crash With,"cat__Belt status_Passengers, not all belted"
+Dir + move + time + belt + City + Driver + Crash With,cat__Belt status_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Atlanta
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Austin
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Chandler
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Culver City
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Houston
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Inglewood
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Las Vegas
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Los Angeles
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Mesa
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Miami
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Mountain View
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Paradise
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Phoenix
+Dir + move + time + belt + City + Driver + Crash With,cat__City_San Francisco
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Santa Monica
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Scottsdale
+Dir + move + time + belt + City + Driver + Crash With,cat__City_Tempe
+Dir + move + time + belt + City + Driver + Crash With,cat__City_West Hollywood
+Dir + move + time + belt + City + Driver + Crash With,cat__City_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__Driver / Operator Type_In-Vehicle (Commercial / Test)
+Dir + move + time + belt + City + Driver + Crash With,cat__Driver / Operator Type_In-Vehicle and Remote (Commercial / Test)
+Dir + move + time + belt + City + Driver + Crash With,cat__Driver / Operator Type_None
+Dir + move + time + belt + City + Driver + Crash With,cat__Driver / Operator Type_Remote (Commercial / Test)
+Dir + move + time + belt + City + Driver + Crash With,cat__Driver / Operator Type_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Animal
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Bus
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_First Responder Vehicle
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Heavy Truck
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Motorcycle
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Non-Motorist: Cyclist
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Non-Motorist: Other
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Other Fixed Object
+Dir + move + time + belt + City + Driver + Crash With,"cat__Crash With_Other, see Narrative"
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Passenger Car
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Pickup Truck
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_SUV
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_Van
+Dir + move + time + belt + City + Driver + Crash With,cat__Crash With_infrequent_sklearn
+Dir + move + time + belt + City + Driver + Crash With,num__Stopped
+Dir + move + time + belt + City + Driver + Crash With,num__Bad weather
+Dir + move + time + belt + City + Driver + Crash With,num__Wet Surface
+Dir + move + time + belt + City + Driver + Crash With,num__SV front
+Dir + move + time + belt + City + Driver + Crash With,num__SV rear
+Dir + move + time + belt + City + Driver + Crash With,num__SV side
+Dir + move + time + belt + City + Driver + Crash With,num__CP front
+Dir + move + time + belt + City + Driver + Crash With,num__CP rear
+Dir + move + time + belt + City + Driver + Crash With,num__CP side
+Dir + move + time + belt + City + Driver + Crash With,num__Rear-ended while stopped
+Dir + move + time + belt + City + Driver + Crash With,num__Head-on
+Dir + move + time + belt + City + Driver + Crash With,num__Side impact
+Dir + move + time + belt + City + Driver + Crash With,num__Hour sin
+Dir + move + time + belt + City + Driver + Crash With,num__Hour cos

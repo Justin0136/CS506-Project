@@ -1,0 +1,235 @@
+split,feature,value,crashes,injuries
+train,Time of day,12-18,355,37
+train,Time of day,18-24,262,23
+train,Time of day,06-12,247,31
+train,Time of day,00-06,152,10
+train,Time of day,Unknown,1,0
+train,Belt status,"Passengers, all belted",574,84
+train,Belt status,No passengers,403,14
+train,Belt status,"Passengers, not all belted",39,3
+train,Belt status,Unknown,1,0
+train,City,San Francisco,524,48
+train,City,Phoenix,100,10
+train,City,Los Angeles,60,9
+train,City,Tempe,59,8
+train,City,Austin,55,1
+train,City,Scottsdale,23,3
+train,City,Las Vegas,17,3
+train,City,Chandler,16,1
+train,City,Miami,12,1
+train,City,Houston,11,2
+train,City,San Jose,8,1
+train,City,Mesa,8,0
+train,City,Santa Monica,8,0
+train,City,Paradise,8,2
+train,City,Spring Valley,4,3
+train,City,Culver City,4,0
+train,City,Ann Arbor,4,0
+train,City,Mountain View,4,0
+train,City,Palo Alto,4,0
+train,City,Orlando,3,0
+train,City,Arlington,3,0
+train,City,Huntsville,3,0
+train,City,Ennis,3,1
+train,City,Grand Rapids,3,0
+train,City,Atlanta,2,1
+train,City,Beverly Hills,2,0
+train,City,West Hollywood,2,1
+train,City,Daly City,2,0
+train,City,Paradise Valley,2,0
+train,City,Streetman,2,0
+train,City,Peachtree Corners,2,0
+train,City,Buffalo,2,0
+train,City,Indianapolis,2,0
+train,City,Seattle,2,1
+train,City,Fremont,2,0
+train,City,Sun City,2,0
+train,City,Miami Beach,2,0
+train,City,Washington Dc,2,1
+train,City,Sacaton,2,0
+train,City,Golden,2,0
+train,City,Downey,1,0
+train,City,Commerce,1,0
+train,City,Inglewood,1,0
+train,City,Guadalupe,1,0
+train,City,Starkville,1,0
+train,City,Gainesville,1,0
+train,City,South San Francisco,1,0
+train,City,Sunnyvale,1,0
+train,City,Unknown (blank),1,0
+train,City,Centerville,1,0
+train,City,Yellowstone National Park,1,0
+train,City,Marina Del Rey,1,0
+train,City,Jacksonville,1,0
+train,City,Spring,1,0
+train,City,Rice,1,0
+train,City,Conroe,1,0
+train,City,Barstow,1,0
+train,City,Gilbert,1,0
+train,City,Vega,1,0
+train,City,Ranger,1,0
+train,City,Fort Worth,1,0
+train,City,Milpitas,1,0
+train,City,Emeryville,1,0
+train,City,Weatherford,1,0
+train,City,Santa Rosa,1,0
+train,City,Pittsburgh,1,0
+train,City,Irvine,1,0
+train,City,Dunedin,1,0
+train,City,Miliptas,1,0
+train,City,Tustin,1,0
+train,City,Foster City,1,1
+train,City,Coral Gables,1,1
+train,City,San Mateo,1,0
+train,City,Palmer,1,0
+train,City,Rochester,1,0
+train,City,Waxahachie,1,0
+train,City,San Bruno,1,0
+train,City,Albuquerque,1,0
+train,City,Wdc,1,0
+train,City,San Frabcisco,1,1
+train,City,Menlo Park,1,1
+train,Driver / Operator Type,None,509,35
+train,Driver / Operator Type,In-Vehicle (Commercial / Test),341,38
+train,Driver / Operator Type,Remote (Commercial / Test),120,13
+train,Driver / Operator Type,In-Vehicle and Remote (Commercial / Test),39,14
+train,Driver / Operator Type,"Other, see Narrative",6,1
+train,Driver / Operator Type,Consumer,2,0
+validate,Time of day,12-18,343,37
+validate,Time of day,06-12,275,19
+validate,Time of day,18-24,253,27
+validate,Time of day,00-06,140,18
+validate,Belt status,"Passengers, all belted",480,74
+validate,Belt status,No passengers,437,14
+validate,Belt status,"Passengers, not all belted",91,13
+validate,Belt status,Unknown,3,0
+validate,City,San Francisco,362,32
+validate,City,Los Angeles,159,23
+validate,City,Phoenix,107,9
+validate,City,Austin,99,9
+validate,City,Tempe,37,5
+validate,City,Atlanta,35,5
+validate,City,Scottsdale,26,2
+validate,City,Las Vegas,24,3
+validate,City,Santa Monica,14,2
+validate,City,Inglewood,10,1
+validate,City,Culver City,9,0
+validate,City,West Hollywood,9,0
+validate,City,Venice,8,0
+validate,City,Dallas,8,0
+validate,City,Mountain View,7,1
+validate,City,Beverly Hills,6,0
+validate,City,South San Francisco,6,0
+validate,City,Chandler,5,0
+validate,City,Mesa,5,1
+validate,City,Paradise,5,1
+validate,City,Daly City,5,1
+validate,City,Palo Alto,5,1
+validate,City,Washington,4,0
+validate,City,Santa Clara,4,1
+validate,City,Jacksonville,4,0
+validate,City,Miami,4,1
+validate,City,Peachtree Corners,3,1
+validate,City,Brisbane,3,0
+validate,City,Ann Arbor,2,0
+validate,City,Paradise Valley,2,0
+validate,City,Arlington,2,0
+validate,City,San Mateo,2,0
+validate,City,Houston,2,0
+validate,City,Spring Valley,2,1
+validate,City,Portola Valley,1,0
+validate,City,Centerville,1,0
+validate,City,Detroit,1,0
+validate,City,Oak Ridge North,1,0
+validate,City,San Bernardino,1,0
+validate,City,Odessa,1,0
+validate,City,Thackerville,1,0
+validate,City,Spring,1,0
+validate,City,Martinez,1,0
+validate,City,Orlando,1,0
+validate,City,Marina Del Rey,1,0
+validate,City,Grand Rapids,1,0
+validate,City,Pittsburgh,1,0
+validate,City,Aledo,1,0
+validate,City,Burlingame,1,0
+validate,City,Redwood City,1,0
+validate,City,Kingwood,1,0
+validate,City,Riverside,1,1
+validate,City,Mount Pleasant,1,0
+validate,City,Strawn,1,0
+validate,City,Eden Prairie,1,0
+validate,City,Winchester,1,0
+validate,City,Miami Beach,1,0
+validate,City,Unknown (blank),1,0
+validate,City,Guadalupe,1,0
+validate,City,San Bruno,1,0
+validate,Driver / Operator Type,None,883,84
+validate,Driver / Operator Type,In-Vehicle (Commercial / Test),112,14
+validate,Driver / Operator Type,In-Vehicle and Remote (Commercial / Test),11,1
+validate,Driver / Operator Type,Remote (Commercial / Test),4,2
+validate,Driver / Operator Type,"Other, see Narrative",1,0
+test,Time of day,12-18,279,16
+test,Time of day,18-24,247,30
+test,Time of day,06-12,195,16
+test,Time of day,00-06,129,17
+test,Belt status,"Passengers, all belted",451,64
+test,Belt status,No passengers,356,8
+test,Belt status,"Passengers, not all belted",40,7
+test,Belt status,Unknown,3,0
+test,City,San Francisco,202,14
+test,City,Los Angeles,154,26
+test,City,Austin,120,6
+test,City,Dallas,58,2
+test,City,Phoenix,54,7
+test,City,Atlanta,45,5
+test,City,Las Vegas,23,3
+test,City,Tempe,20,0
+test,City,Houston,17,0
+test,City,Miami,16,0
+test,City,Scottsdale,13,3
+test,City,Nashville,9,0
+test,City,Santa Monica,9,3
+test,City,Beverly Hills,8,0
+test,City,Orlando,7,0
+test,City,Redwood City,6,0
+test,City,Mountain View,6,0
+test,City,Culver City,5,0
+test,City,Sunnyvale,5,0
+test,City,Mesa,5,0
+test,City,Inglewood,5,3
+test,City,Arlington,4,0
+test,City,Palo Alto,4,0
+test,City,San Jose,4,0
+test,City,Venice,4,1
+test,City,San Antonio,4,0
+test,City,Daly City,4,0
+test,City,West Hollywood,3,0
+test,City,Philadelphia,3,1
+test,City,South San Francisco,3,0
+test,City,Denver,3,0
+test,City,Washington,3,2
+test,City,San Mateo,2,0
+test,City,Miami Beach,2,1
+test,City,Santa Clara,2,0
+test,City,Deming,1,0
+test,City,Carson,1,0
+test,City,Harbor City,1,0
+test,City,San Diego,1,1
+test,City,Lowell,1,0
+test,City,Aledo,1,0
+test,City,Emeryville,1,1
+test,City,San Bruno,1,0
+test,City,Chandler,1,0
+test,City,Burlingame,1,0
+test,City,Menlo Park,1,0
+test,City,Gilbert,1,0
+test,City,Paradise Valley,1,0
+test,City,Sheffield,1,0
+test,City,Edgewood,1,0
+test,City,Lennox,1,0
+test,City,El Paso,1,0
+test,City,Del Valle,1,0
+test,Driver / Operator Type,None,709,65
+test,Driver / Operator Type,In-Vehicle (Commercial / Test),135,13
+test,Driver / Operator Type,In-Vehicle and Remote (Commercial / Test),5,1
+test,Driver / Operator Type,Remote (Commercial / Test),1,0
