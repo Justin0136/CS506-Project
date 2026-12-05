@@ -1,0 +1,388 @@
+{
+  "command": "python scripts/city_driver_experiments.py",
+  "started": "2026-12-01T22:15:26",
+  "finished": "2026-12-01T22:17:29",
+  "purpose": "Independent experiment: direction + movement + time + belt base with City and full Driver / Operator Type, with and without Crash With. Matthew's time / belt code was not available locally; time and belt are implemented here from the raw fields.",
+  "data": {
+    "splits": "data/processed/model_input train.csv (2021-2024), validate.csv (2025), test.csv (2026), unchanged",
+    "raw join": "ADS_archive + ADS_current, latest Report Version per Report ID; the text columns are read with keep_default_na=False and the chosen version is checked against injury_features.load_raw_latest"
+  },
+  "selection": {
+    "settings": "highest 2025 average precision, models fit on 2021-2024; ties keep the earlier candidate",
+    "cutoff": "highest observed 2025 score whose flagged set (score >= cutoff) reaches recall >= 0.75; tied scores are flagged together, so the actual 2025 recall can exceed the target",
+    "final": "refit on 2021-2025 with the chosen settings, score 2026 once with the frozen cutoff",
+    "best model per config": "highest 2025 AP among LR / RF / XGB"
+  },
+  "2026 note": "Selection used 2025 only. The 2026 test set had already been looked at by the team in earlier experiments, so it is not a fully untouched hold-out.",
+  "seed": 0,
+  "target recall": 0.75,
+  "bootstrap": "2000 resamples of the 2026 crashes with the fitted model fixed, numpy default_rng(0), resamples without injuries skipped, 2.5 / 97.5 percentiles",
+  "AP": "average precision, sklearn average_precision_score (plotted as PR-AUC on 2026)",
+  "baseline": "constant score for every crash; AP = 2026 injury rate = 0.092941 (79/850)",
+  "features": {
+    "direction + movement": "injury_features.DIR_MOVE, unchanged",
+    "time": "decimal local hour h = HH + MM/60 from Incident Time (24:00) (HH:MM or H:MM; 24:00 -> 0); Hour sin = sin(2*pi*h/24), Hour cos = cos(2*pi*h/24); Time of day = 00-06 / 06-12 / 12-18 / 18-24 ([start, end)). Blank, unparsable, out of range or Incident Time - Unknown = Y -> sin = cos = 0 and Time of day = Unknown",
+    "belt": {
+      "columns": [
+        "SV Were All Passengers Belted?",
+        "Were All Passengers Belted?"
+      ],
+      "mapping": {
+        "Yes": "Passengers, all belted",
+        "Subject Vehicle - All Belted": "Passengers, all belted",
+        "No, see Narrative": "Passengers, not all belted",
+        "Subject Vehicle - Not Belted - see Narrative": "Passengers, not all belted",
+        "No Passengers in Vehicle": "No passengers",
+        "Subject Vehicle - No Passenger In Vehicle": "No passengers",
+        "Unknown": "Unknown",
+        "": "Unknown"
+      },
+      "rule": "old field for archive rows, new field for current rows (never both filled); any other answer raises an error"
+    },
+    "city": "City with whitespace collapsed and title case; blank or City - Unknown = Y -> Unknown. Rare cities (< 10 training crashes) and unseen cities are grouped by the one-hot encoder, learned on each fit's training data",
+    "driver": "Driver / Operator Type, all raw categories kept as text (the string 'None' is a category); blank or 'Unknown' -> Unknown; categories under 10 training crashes are grouped by the one-hot encoder"
+  },
+  "preprocessing": "Emily's feature_experiments.py pipeline: categorical SimpleImputer('Unknown') + OneHotEncoder(handle_unknown='infrequent_if_exist', min_frequency=10); numeric SimpleImputer(median) + StandardScaler; refit inside every candidate's pipeline",
+  "models": {
+    "Logistic regression": "LogisticRegression(class_weight='balanced', max_iter=5000)",
+    "Random forest": "RandomForestClassifier(n_estimators=500, class_weight='balanced', random_state=0, n_jobs=-1)",
+    "XGBoost": "XGBClassifier(objective='binary:logistic', eval_metric='aucpr', n_estimators=500, tree_method='hist', random_state=0); scale_pos_weight = no-injury / injury ratio of the data each model is fit on (train_injury_models.py)"
+  },
+  "candidate settings": {
+    "Logistic regression": [
+      {
+        "C": 0.001
+      },
+      {
+        "C": 0.01
+      },
+      {
+        "C": 0.1
+      },
+      {
+        "C": 1
+      },
+      {
+        "C": 10
+      }
+    ],
+    "Random forest": [
+      {
+        "min_samples_leaf": 1,
+        "max_depth": 5
+      },
+      {
+        "min_samples_leaf": 1,
+        "max_depth": 10
+      },
+      {
+        "min_samples_leaf": 1,
+        "max_depth": null
+      },
+      {
+        "min_samples_leaf": 5,
+        "max_depth": 5
+      },
+      {
+        "min_samples_leaf": 5,
+        "max_depth": 10
+      },
+      {
+        "min_samples_leaf": 5,
+        "max_depth": null
+      },
+      {
+        "min_samples_leaf": 10,
+        "max_depth": 5
+      },
+      {
+        "min_samples_leaf": 10,
+        "max_depth": 10
+      },
+      {
+        "min_samples_leaf": 10,
+        "max_depth": null
+      },
+      {
+        "min_samples_leaf": 20,
+        "max_depth": 5
+      },
+      {
+        "min_samples_leaf": 20,
+        "max_depth": 10
+      },
+      {
+        "min_samples_leaf": 20,
+        "max_depth": null
+      }
+    ],
+    "XGBoost": [
+      {
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "min_child_weight": 1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "min_child_weight": 1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "min_child_weight": 1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "min_child_weight": 1,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.1,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8
+      }
+    ]
+  },
+  "feature columns": {
+    "Dir + move + time + belt + City": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement",
+        "Time of day",
+        "Belt status",
+        "City"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact",
+        "Hour sin",
+        "Hour cos"
+      ]
+    ],
+    "Dir + move + time + belt + Driver": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement",
+        "Time of day",
+        "Belt status",
+        "Driver / Operator Type"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact",
+        "Hour sin",
+        "Hour cos"
+      ]
+    ],
+    "Dir + move + time + belt + City + Driver": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement",
+        "Time of day",
+        "Belt status",
+        "City",
+        "Driver / Operator Type"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact",
+        "Hour sin",
+        "Hour cos"
+      ]
+    ],
+    "Dir + move + time + belt + City + Crash With": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement",
+        "Time of day",
+        "Belt status",
+        "City",
+        "Crash With"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact",
+        "Hour sin",
+        "Hour cos"
+      ]
+    ],
+    "Dir + move + time + belt + Driver + Crash With": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement",
+        "Time of day",
+        "Belt status",
+        "Driver / Operator Type",
+        "Crash With"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact",
+        "Hour sin",
+        "Hour cos"
+      ]
+    ],
+    "Dir + move + time + belt + City + Driver + Crash With": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement",
+        "Time of day",
+        "Belt status",
+        "City",
+        "Driver / Operator Type",
+        "Crash With"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact",
+        "Hour sin",
+        "Hour cos"
+      ]
+    ]
+  },
+  "split checks": {
+    "train": {
+      "crashes": 1017,
+      "injuries": 101,
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "validate": {
+      "crashes": 1011,
+      "injuries": 101,
+      "years": [
+        2025
+      ]
+    },
+    "test": {
+      "crashes": 850,
+      "injuries": 79,
+      "years": [
+        2026
+      ]
+    },
+    "Report ID overlap train/validate": 0,
+    "Report ID overlap train/test": 0,
+    "Report ID overlap validate/test": 0,
+    "Same Incident ID overlap train/validate": 0,
+    "Same Incident ID overlap train/test": 0,
+    "Same Incident ID overlap validate/test": 0
+  },
+  "versions": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}

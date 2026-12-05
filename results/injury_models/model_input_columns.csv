@@ -1,0 +1,199 @@
+config,encoded column
+Original + Crash With,categorical__Crash With_Animal
+Original + Crash With,categorical__Crash With_Bus
+Original + Crash With,categorical__Crash With_First Responder Vehicle
+Original + Crash With,categorical__Crash With_Heavy Truck
+Original + Crash With,categorical__Crash With_Motorcycle
+Original + Crash With,categorical__Crash With_Non-Motorist: Cyclist
+Original + Crash With,categorical__Crash With_Non-Motorist: Other
+Original + Crash With,categorical__Crash With_Other Fixed Object
+Original + Crash With,"categorical__Crash With_Other, see Narrative"
+Original + Crash With,categorical__Crash With_Passenger Car
+Original + Crash With,categorical__Crash With_Pickup Truck
+Original + Crash With,categorical__Crash With_SUV
+Original + Crash With,categorical__Crash With_Van
+Original + Crash With,categorical__Crash With_infrequent_sklearn
+Original + Crash With,categorical__Roadway Type_Highway / Freeway
+Original + Crash With,categorical__Roadway Type_Intersection
+Original + Crash With,categorical__Roadway Type_Parking Lot
+Original + Crash With,categorical__Roadway Type_Street
+Original + Crash With,categorical__Roadway Type_infrequent_sklearn
+Original + Crash With,categorical__SV Pre-Crash Movement_Backing
+Original + Crash With,categorical__SV Pre-Crash Movement_Changing Lanes
+Original + Crash With,categorical__SV Pre-Crash Movement_Lane / Road Departure
+Original + Crash With,categorical__SV Pre-Crash Movement_Making Left Turn
+Original + Crash With,categorical__SV Pre-Crash Movement_Making Right Turn
+Original + Crash With,"categorical__SV Pre-Crash Movement_Other, see Narrative"
+Original + Crash With,categorical__SV Pre-Crash Movement_Parked
+Original + Crash With,categorical__SV Pre-Crash Movement_Proceeding Straight
+Original + Crash With,categorical__SV Pre-Crash Movement_Stopped
+Original + Crash With,categorical__SV Pre-Crash Movement_infrequent_sklearn
+Original + Crash With,numeric__SV Precrash Speed (MPH)
+Original + Crash With,numeric__Weather - Clear
+Original + Crash With,numeric__Weather - Cloudy
+Original + Crash With,numeric__Weather - Rain
+Original + Crash With,numeric__Weather - Severe Wind
+Original + Crash With,numeric__Weather - Snow
+Original + Crash With,numeric__Weather - Fog/Smoke/Haze Combined
+Original + Crash With,numeric__Wet Surface
+Original + Crash With,numeric__Model Year
+Original + Crash With,numeric__Vehicle Age
+Original + Crash With,numeric__missingindicator_SV Precrash Speed (MPH)
+Original + Crash With,numeric__missingindicator_Wet Surface
+Original + Crash With,numeric__missingindicator_Model Year
+Original + Crash With,numeric__missingindicator_Vehicle Age
+"Original, no Crash With",categorical__Roadway Type_Highway / Freeway
+"Original, no Crash With",categorical__Roadway Type_Intersection
+"Original, no Crash With",categorical__Roadway Type_Parking Lot
+"Original, no Crash With",categorical__Roadway Type_Street
+"Original, no Crash With",categorical__Roadway Type_infrequent_sklearn
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Backing
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Changing Lanes
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Lane / Road Departure
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Making Left Turn
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Making Right Turn
+"Original, no Crash With","categorical__SV Pre-Crash Movement_Other, see Narrative"
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Parked
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Proceeding Straight
+"Original, no Crash With",categorical__SV Pre-Crash Movement_Stopped
+"Original, no Crash With",categorical__SV Pre-Crash Movement_infrequent_sklearn
+"Original, no Crash With",numeric__SV Precrash Speed (MPH)
+"Original, no Crash With",numeric__Weather - Clear
+"Original, no Crash With",numeric__Weather - Cloudy
+"Original, no Crash With",numeric__Weather - Rain
+"Original, no Crash With",numeric__Weather - Severe Wind
+"Original, no Crash With",numeric__Weather - Snow
+"Original, no Crash With",numeric__Weather - Fog/Smoke/Haze Combined
+"Original, no Crash With",numeric__Wet Surface
+"Original, no Crash With",numeric__Model Year
+"Original, no Crash With",numeric__Vehicle Age
+"Original, no Crash With",numeric__missingindicator_SV Precrash Speed (MPH)
+"Original, no Crash With",numeric__missingindicator_Wet Surface
+"Original, no Crash With",numeric__missingindicator_Model Year
+"Original, no Crash With",numeric__missingindicator_Vehicle Age
+New + Crash With,categorical__Roadway Type_Highway / Freeway
+New + Crash With,categorical__Roadway Type_Intersection
+New + Crash With,categorical__Roadway Type_Parking Lot
+New + Crash With,categorical__Roadway Type_Street
+New + Crash With,categorical__Roadway Type_infrequent_sklearn
+New + Crash With,categorical__SV Pre-Crash Movement_Backing
+New + Crash With,categorical__SV Pre-Crash Movement_Changing Lanes
+New + Crash With,categorical__SV Pre-Crash Movement_Lane / Road Departure
+New + Crash With,categorical__SV Pre-Crash Movement_Making Left Turn
+New + Crash With,categorical__SV Pre-Crash Movement_Making Right Turn
+New + Crash With,"categorical__SV Pre-Crash Movement_Other, see Narrative"
+New + Crash With,categorical__SV Pre-Crash Movement_Parked
+New + Crash With,categorical__SV Pre-Crash Movement_Proceeding Straight
+New + Crash With,categorical__SV Pre-Crash Movement_Stopped
+New + Crash With,categorical__SV Pre-Crash Movement_infrequent_sklearn
+New + Crash With,categorical__Speed bin_0
+New + Crash With,categorical__Speed bin_1-10
+New + Crash With,categorical__Speed bin_11-25
+New + Crash With,categorical__Speed bin_26+
+New + Crash With,categorical__Speed bin_infrequent_sklearn
+New + Crash With,categorical__CP movement_Backing
+New + Crash With,categorical__CP movement_Changing Lanes
+New + Crash With,categorical__CP movement_Crossing into Opposing Lane
+New + Crash With,categorical__CP movement_Entering Traffic
+New + Crash With,categorical__CP movement_Lane / Road Departure
+New + Crash With,categorical__CP movement_Making Left Turn
+New + Crash With,categorical__CP movement_Making Right Turn
+New + Crash With,"categorical__CP movement_Other, see Narrative"
+New + Crash With,categorical__CP movement_Parked
+New + Crash With,categorical__CP movement_Parking Maneuver
+New + Crash With,categorical__CP movement_Passing
+New + Crash With,categorical__CP movement_Proceeding Straight
+New + Crash With,categorical__CP movement_Stopped
+New + Crash With,categorical__CP movement_Traveling Wrong Way
+New + Crash With,categorical__CP movement_Unknown
+New + Crash With,categorical__CP movement_infrequent_sklearn
+New + Crash With,categorical__Crash With_Animal
+New + Crash With,categorical__Crash With_Bus
+New + Crash With,categorical__Crash With_First Responder Vehicle
+New + Crash With,categorical__Crash With_Heavy Truck
+New + Crash With,categorical__Crash With_Motorcycle
+New + Crash With,categorical__Crash With_Non-Motorist: Cyclist
+New + Crash With,categorical__Crash With_Non-Motorist: Other
+New + Crash With,categorical__Crash With_Other Fixed Object
+New + Crash With,"categorical__Crash With_Other, see Narrative"
+New + Crash With,categorical__Crash With_Passenger Car
+New + Crash With,categorical__Crash With_Pickup Truck
+New + Crash With,categorical__Crash With_SUV
+New + Crash With,categorical__Crash With_Van
+New + Crash With,categorical__Crash With_infrequent_sklearn
+New + Crash With,numeric__Stopped
+New + Crash With,numeric__Bad weather
+New + Crash With,numeric__Wet Surface
+New + Crash With,numeric__SV front
+New + Crash With,numeric__SV rear
+New + Crash With,numeric__SV side
+New + Crash With,numeric__CP front
+New + Crash With,numeric__CP rear
+New + Crash With,numeric__CP side
+New + Crash With,numeric__Rear-ended while stopped
+New + Crash With,numeric__Head-on
+New + Crash With,numeric__Side impact
+New + Crash With,numeric__missingindicator_Wet Surface
+"New, no Crash With",categorical__Roadway Type_Highway / Freeway
+"New, no Crash With",categorical__Roadway Type_Intersection
+"New, no Crash With",categorical__Roadway Type_Parking Lot
+"New, no Crash With",categorical__Roadway Type_Street
+"New, no Crash With",categorical__Roadway Type_infrequent_sklearn
+"New, no Crash With",categorical__SV Pre-Crash Movement_Backing
+"New, no Crash With",categorical__SV Pre-Crash Movement_Changing Lanes
+"New, no Crash With",categorical__SV Pre-Crash Movement_Lane / Road Departure
+"New, no Crash With",categorical__SV Pre-Crash Movement_Making Left Turn
+"New, no Crash With",categorical__SV Pre-Crash Movement_Making Right Turn
+"New, no Crash With","categorical__SV Pre-Crash Movement_Other, see Narrative"
+"New, no Crash With",categorical__SV Pre-Crash Movement_Parked
+"New, no Crash With",categorical__SV Pre-Crash Movement_Proceeding Straight
+"New, no Crash With",categorical__SV Pre-Crash Movement_Stopped
+"New, no Crash With",categorical__SV Pre-Crash Movement_infrequent_sklearn
+"New, no Crash With",categorical__Speed bin_0
+"New, no Crash With",categorical__Speed bin_1-10
+"New, no Crash With",categorical__Speed bin_11-25
+"New, no Crash With",categorical__Speed bin_26+
+"New, no Crash With",categorical__Speed bin_infrequent_sklearn
+"New, no Crash With",categorical__CP movement_Backing
+"New, no Crash With",categorical__CP movement_Changing Lanes
+"New, no Crash With",categorical__CP movement_Crossing into Opposing Lane
+"New, no Crash With",categorical__CP movement_Entering Traffic
+"New, no Crash With",categorical__CP movement_Lane / Road Departure
+"New, no Crash With",categorical__CP movement_Making Left Turn
+"New, no Crash With",categorical__CP movement_Making Right Turn
+"New, no Crash With","categorical__CP movement_Other, see Narrative"
+"New, no Crash With",categorical__CP movement_Parked
+"New, no Crash With",categorical__CP movement_Parking Maneuver
+"New, no Crash With",categorical__CP movement_Passing
+"New, no Crash With",categorical__CP movement_Proceeding Straight
+"New, no Crash With",categorical__CP movement_Stopped
+"New, no Crash With",categorical__CP movement_Traveling Wrong Way
+"New, no Crash With",categorical__CP movement_Unknown
+"New, no Crash With",categorical__CP movement_infrequent_sklearn
+"New, no Crash With",numeric__Stopped
+"New, no Crash With",numeric__Bad weather
+"New, no Crash With",numeric__Wet Surface
+"New, no Crash With",numeric__SV front
+"New, no Crash With",numeric__SV rear
+"New, no Crash With",numeric__SV side
+"New, no Crash With",numeric__CP front
+"New, no Crash With",numeric__CP rear
+"New, no Crash With",numeric__CP side
+"New, no Crash With",numeric__Rear-ended while stopped
+"New, no Crash With",numeric__Head-on
+"New, no Crash With",numeric__Side impact
+"New, no Crash With",numeric__missingindicator_Wet Surface
+Crash With only,categorical__Crash With_Animal
+Crash With only,categorical__Crash With_Bus
+Crash With only,categorical__Crash With_First Responder Vehicle
+Crash With only,categorical__Crash With_Heavy Truck
+Crash With only,categorical__Crash With_Motorcycle
+Crash With only,categorical__Crash With_Non-Motorist: Cyclist
+Crash With only,categorical__Crash With_Non-Motorist: Other
+Crash With only,categorical__Crash With_Other Fixed Object
+Crash With only,"categorical__Crash With_Other, see Narrative"
+Crash With only,categorical__Crash With_Passenger Car
+Crash With only,categorical__Crash With_Pickup Truck
+Crash With only,categorical__Crash With_SUV
+Crash With only,categorical__Crash With_Van
+Crash With only,categorical__Crash With_infrequent_sklearn

@@ -1,0 +1,151 @@
+config,model,candidate,setting,val AP (2025),selected
+Dir + move + time + belt + City,Logistic regression,0,"{""C"": 0.001}",0.16223598241310855,False
+Dir + move + time + belt + City,Logistic regression,1,"{""C"": 0.01}",0.1688365076449757,False
+Dir + move + time + belt + City,Logistic regression,2,"{""C"": 0.1}",0.17854362668814616,True
+Dir + move + time + belt + City,Logistic regression,3,"{""C"": 1}",0.1771843166495293,False
+Dir + move + time + belt + City,Logistic regression,4,"{""C"": 10}",0.1776226520006786,False
+Dir + move + time + belt + City,Random forest,0,"{""min_samples_leaf"": 1, ""max_depth"": 5}",0.1943170707750811,False
+Dir + move + time + belt + City,Random forest,1,"{""min_samples_leaf"": 1, ""max_depth"": 10}",0.19667619014339435,False
+Dir + move + time + belt + City,Random forest,2,"{""min_samples_leaf"": 1, ""max_depth"": null}",0.20410583794979004,True
+Dir + move + time + belt + City,Random forest,3,"{""min_samples_leaf"": 5, ""max_depth"": 5}",0.1964881693781224,False
+Dir + move + time + belt + City,Random forest,4,"{""min_samples_leaf"": 5, ""max_depth"": 10}",0.199883146223678,False
+Dir + move + time + belt + City,Random forest,5,"{""min_samples_leaf"": 5, ""max_depth"": null}",0.19883402769659628,False
+Dir + move + time + belt + City,Random forest,6,"{""min_samples_leaf"": 10, ""max_depth"": 5}",0.19597129191541632,False
+Dir + move + time + belt + City,Random forest,7,"{""min_samples_leaf"": 10, ""max_depth"": 10}",0.19684262192143018,False
+Dir + move + time + belt + City,Random forest,8,"{""min_samples_leaf"": 10, ""max_depth"": null}",0.19696094132078706,False
+Dir + move + time + belt + City,Random forest,9,"{""min_samples_leaf"": 20, ""max_depth"": 5}",0.1924933977145533,False
+Dir + move + time + belt + City,Random forest,10,"{""min_samples_leaf"": 20, ""max_depth"": 10}",0.19433331121034422,False
+Dir + move + time + belt + City,Random forest,11,"{""min_samples_leaf"": 20, ""max_depth"": null}",0.19433331121034422,False
+Dir + move + time + belt + City,XGBoost,0,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20415767025579468,False
+Dir + move + time + belt + City,XGBoost,1,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.22536280202751913,False
+Dir + move + time + belt + City,XGBoost,2,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2140528650932594,False
+Dir + move + time + belt + City,XGBoost,3,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2361836124397012,True
+Dir + move + time + belt + City,XGBoost,4,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20909262207575446,False
+Dir + move + time + belt + City,XGBoost,5,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.22318092199564651,False
+Dir + move + time + belt + City,XGBoost,6,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.21911992618138199,False
+Dir + move + time + belt + City,XGBoost,7,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.22414935633499025,False
+Dir + move + time + belt + Driver,Logistic regression,0,"{""C"": 0.001}",0.1667313030494556,False
+Dir + move + time + belt + Driver,Logistic regression,1,"{""C"": 0.01}",0.1657501113945113,False
+Dir + move + time + belt + Driver,Logistic regression,2,"{""C"": 0.1}",0.17305077267032845,True
+Dir + move + time + belt + Driver,Logistic regression,3,"{""C"": 1}",0.16817562731070823,False
+Dir + move + time + belt + Driver,Logistic regression,4,"{""C"": 10}",0.1651324174871964,False
+Dir + move + time + belt + Driver,Random forest,0,"{""min_samples_leaf"": 1, ""max_depth"": 5}",0.19047017277112668,False
+Dir + move + time + belt + Driver,Random forest,1,"{""min_samples_leaf"": 1, ""max_depth"": 10}",0.1883299110423956,False
+Dir + move + time + belt + Driver,Random forest,2,"{""min_samples_leaf"": 1, ""max_depth"": null}",0.17937523298018623,False
+Dir + move + time + belt + Driver,Random forest,3,"{""min_samples_leaf"": 5, ""max_depth"": 5}",0.1869489787398978,False
+Dir + move + time + belt + Driver,Random forest,4,"{""min_samples_leaf"": 5, ""max_depth"": 10}",0.19097661902618376,False
+Dir + move + time + belt + Driver,Random forest,5,"{""min_samples_leaf"": 5, ""max_depth"": null}",0.1936265521252603,True
+Dir + move + time + belt + Driver,Random forest,6,"{""min_samples_leaf"": 10, ""max_depth"": 5}",0.1875962735496804,False
+Dir + move + time + belt + Driver,Random forest,7,"{""min_samples_leaf"": 10, ""max_depth"": 10}",0.18883516075148363,False
+Dir + move + time + belt + Driver,Random forest,8,"{""min_samples_leaf"": 10, ""max_depth"": null}",0.18947718480717274,False
+Dir + move + time + belt + Driver,Random forest,9,"{""min_samples_leaf"": 20, ""max_depth"": 5}",0.19241935391488313,False
+Dir + move + time + belt + Driver,Random forest,10,"{""min_samples_leaf"": 20, ""max_depth"": 10}",0.19171097280011504,False
+Dir + move + time + belt + Driver,Random forest,11,"{""min_samples_leaf"": 20, ""max_depth"": null}",0.19062822713107186,False
+Dir + move + time + belt + Driver,XGBoost,0,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.19405710916363667,False
+Dir + move + time + belt + Driver,XGBoost,1,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20869518309013274,False
+Dir + move + time + belt + Driver,XGBoost,2,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.1932594017427654,False
+Dir + move + time + belt + Driver,XGBoost,3,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2088524642397236,False
+Dir + move + time + belt + Driver,XGBoost,4,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20184183302859118,False
+Dir + move + time + belt + Driver,XGBoost,5,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.21446287149670773,True
+Dir + move + time + belt + Driver,XGBoost,6,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.1983633403147309,False
+Dir + move + time + belt + Driver,XGBoost,7,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20193223266382243,False
+Dir + move + time + belt + City + Driver,Logistic regression,0,"{""C"": 0.001}",0.16698461617179505,False
+Dir + move + time + belt + City + Driver,Logistic regression,1,"{""C"": 0.01}",0.1657788492961554,False
+Dir + move + time + belt + City + Driver,Logistic regression,2,"{""C"": 0.1}",0.17569462660732763,False
+Dir + move + time + belt + City + Driver,Logistic regression,3,"{""C"": 1}",0.1787542522015918,True
+Dir + move + time + belt + City + Driver,Logistic regression,4,"{""C"": 10}",0.17708205535718652,False
+Dir + move + time + belt + City + Driver,Random forest,0,"{""min_samples_leaf"": 1, ""max_depth"": 5}",0.1924025648876204,False
+Dir + move + time + belt + City + Driver,Random forest,1,"{""min_samples_leaf"": 1, ""max_depth"": 10}",0.1945903302022973,False
+Dir + move + time + belt + City + Driver,Random forest,2,"{""min_samples_leaf"": 1, ""max_depth"": null}",0.19339638342615384,False
+Dir + move + time + belt + City + Driver,Random forest,3,"{""min_samples_leaf"": 5, ""max_depth"": 5}",0.1942803646049806,False
+Dir + move + time + belt + City + Driver,Random forest,4,"{""min_samples_leaf"": 5, ""max_depth"": 10}",0.2010824031901834,False
+Dir + move + time + belt + City + Driver,Random forest,5,"{""min_samples_leaf"": 5, ""max_depth"": null}",0.2020108474763881,True
+Dir + move + time + belt + City + Driver,Random forest,6,"{""min_samples_leaf"": 10, ""max_depth"": 5}",0.19302946706367538,False
+Dir + move + time + belt + City + Driver,Random forest,7,"{""min_samples_leaf"": 10, ""max_depth"": 10}",0.19683376653454962,False
+Dir + move + time + belt + City + Driver,Random forest,8,"{""min_samples_leaf"": 10, ""max_depth"": null}",0.19748831368030917,False
+Dir + move + time + belt + City + Driver,Random forest,9,"{""min_samples_leaf"": 20, ""max_depth"": 5}",0.1915079717634787,False
+Dir + move + time + belt + City + Driver,Random forest,10,"{""min_samples_leaf"": 20, ""max_depth"": 10}",0.19274812769788047,False
+Dir + move + time + belt + City + Driver,Random forest,11,"{""min_samples_leaf"": 20, ""max_depth"": null}",0.19274812769788047,False
+Dir + move + time + belt + City + Driver,XGBoost,0,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.19824230892335912,False
+Dir + move + time + belt + City + Driver,XGBoost,1,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2197952283639295,False
+Dir + move + time + belt + City + Driver,XGBoost,2,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2045460799857316,False
+Dir + move + time + belt + City + Driver,XGBoost,3,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2301302217644504,True
+Dir + move + time + belt + City + Driver,XGBoost,4,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.19710823687643367,False
+Dir + move + time + belt + City + Driver,XGBoost,5,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.22156932266800175,False
+Dir + move + time + belt + City + Driver,XGBoost,6,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20726189636565606,False
+Dir + move + time + belt + City + Driver,XGBoost,7,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.21488615268518294,False
+Dir + move + time + belt + City + Crash With,Logistic regression,0,"{""C"": 0.001}",0.16584951845533852,False
+Dir + move + time + belt + City + Crash With,Logistic regression,1,"{""C"": 0.01}",0.1757267153608542,False
+Dir + move + time + belt + City + Crash With,Logistic regression,2,"{""C"": 0.1}",0.19748878689122196,False
+Dir + move + time + belt + City + Crash With,Logistic regression,3,"{""C"": 1}",0.2052959697788396,False
+Dir + move + time + belt + City + Crash With,Logistic regression,4,"{""C"": 10}",0.2085566507922439,True
+Dir + move + time + belt + City + Crash With,Random forest,0,"{""min_samples_leaf"": 1, ""max_depth"": 5}",0.2033638954724985,False
+Dir + move + time + belt + City + Crash With,Random forest,1,"{""min_samples_leaf"": 1, ""max_depth"": 10}",0.20768446528332715,False
+Dir + move + time + belt + City + Crash With,Random forest,2,"{""min_samples_leaf"": 1, ""max_depth"": null}",0.2191232878195913,True
+Dir + move + time + belt + City + Crash With,Random forest,3,"{""min_samples_leaf"": 5, ""max_depth"": 5}",0.20504208432171106,False
+Dir + move + time + belt + City + Crash With,Random forest,4,"{""min_samples_leaf"": 5, ""max_depth"": 10}",0.20812736520888428,False
+Dir + move + time + belt + City + Crash With,Random forest,5,"{""min_samples_leaf"": 5, ""max_depth"": null}",0.20781676179946554,False
+Dir + move + time + belt + City + Crash With,Random forest,6,"{""min_samples_leaf"": 10, ""max_depth"": 5}",0.2020779248529304,False
+Dir + move + time + belt + City + Crash With,Random forest,7,"{""min_samples_leaf"": 10, ""max_depth"": 10}",0.20255840401054093,False
+Dir + move + time + belt + City + Crash With,Random forest,8,"{""min_samples_leaf"": 10, ""max_depth"": null}",0.20371987442972156,False
+Dir + move + time + belt + City + Crash With,Random forest,9,"{""min_samples_leaf"": 20, ""max_depth"": 5}",0.19684640295202824,False
+Dir + move + time + belt + City + Crash With,Random forest,10,"{""min_samples_leaf"": 20, ""max_depth"": 10}",0.19635034021608605,False
+Dir + move + time + belt + City + Crash With,Random forest,11,"{""min_samples_leaf"": 20, ""max_depth"": null}",0.19635034021608605,False
+Dir + move + time + belt + City + Crash With,XGBoost,0,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2119565135573995,False
+Dir + move + time + belt + City + Crash With,XGBoost,1,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.24690430392385052,True
+Dir + move + time + belt + City + Crash With,XGBoost,2,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20494641919062428,False
+Dir + move + time + belt + City + Crash With,XGBoost,3,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.24324410292162266,False
+Dir + move + time + belt + City + Crash With,XGBoost,4,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2154989714483373,False
+Dir + move + time + belt + City + Crash With,XGBoost,5,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.24612147997032155,False
+Dir + move + time + belt + City + Crash With,XGBoost,6,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.21822414952393954,False
+Dir + move + time + belt + City + Crash With,XGBoost,7,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.23747177182207946,False
+Dir + move + time + belt + Driver + Crash With,Logistic regression,0,"{""C"": 0.001}",0.16851101250230918,False
+Dir + move + time + belt + Driver + Crash With,Logistic regression,1,"{""C"": 0.01}",0.17173435655271174,False
+Dir + move + time + belt + Driver + Crash With,Logistic regression,2,"{""C"": 0.1}",0.18759528936827646,False
+Dir + move + time + belt + Driver + Crash With,Logistic regression,3,"{""C"": 1}",0.19407029304732829,False
+Dir + move + time + belt + Driver + Crash With,Logistic regression,4,"{""C"": 10}",0.20134701382422399,True
+Dir + move + time + belt + Driver + Crash With,Random forest,0,"{""min_samples_leaf"": 1, ""max_depth"": 5}",0.19744966474200615,False
+Dir + move + time + belt + Driver + Crash With,Random forest,1,"{""min_samples_leaf"": 1, ""max_depth"": 10}",0.20386877638058176,False
+Dir + move + time + belt + Driver + Crash With,Random forest,2,"{""min_samples_leaf"": 1, ""max_depth"": null}",0.1971749769354514,False
+Dir + move + time + belt + Driver + Crash With,Random forest,3,"{""min_samples_leaf"": 5, ""max_depth"": 5}",0.19585087120617048,False
+Dir + move + time + belt + Driver + Crash With,Random forest,4,"{""min_samples_leaf"": 5, ""max_depth"": 10}",0.2046921081878493,True
+Dir + move + time + belt + Driver + Crash With,Random forest,5,"{""min_samples_leaf"": 5, ""max_depth"": null}",0.2025735220477827,False
+Dir + move + time + belt + Driver + Crash With,Random forest,6,"{""min_samples_leaf"": 10, ""max_depth"": 5}",0.1986305058503194,False
+Dir + move + time + belt + Driver + Crash With,Random forest,7,"{""min_samples_leaf"": 10, ""max_depth"": 10}",0.20159519604768955,False
+Dir + move + time + belt + Driver + Crash With,Random forest,8,"{""min_samples_leaf"": 10, ""max_depth"": null}",0.20208705219914735,False
+Dir + move + time + belt + Driver + Crash With,Random forest,9,"{""min_samples_leaf"": 20, ""max_depth"": 5}",0.19386458191874265,False
+Dir + move + time + belt + Driver + Crash With,Random forest,10,"{""min_samples_leaf"": 20, ""max_depth"": 10}",0.1919667241577957,False
+Dir + move + time + belt + Driver + Crash With,Random forest,11,"{""min_samples_leaf"": 20, ""max_depth"": null}",0.1919667241577957,False
+Dir + move + time + belt + Driver + Crash With,XGBoost,0,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.22004037313058383,False
+Dir + move + time + belt + Driver + Crash With,XGBoost,1,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.24219493105278173,False
+Dir + move + time + belt + Driver + Crash With,XGBoost,2,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2036116252058999,False
+Dir + move + time + belt + Driver + Crash With,XGBoost,3,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.24655118708448195,True
+Dir + move + time + belt + Driver + Crash With,XGBoost,4,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.22811865410064117,False
+Dir + move + time + belt + Driver + Crash With,XGBoost,5,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.24492140656485412,False
+Dir + move + time + belt + Driver + Crash With,XGBoost,6,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2238141150357214,False
+Dir + move + time + belt + Driver + Crash With,XGBoost,7,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.22341983664324808,False
+Dir + move + time + belt + City + Driver + Crash With,Logistic regression,0,"{""C"": 0.001}",0.16902415479849203,False
+Dir + move + time + belt + City + Driver + Crash With,Logistic regression,1,"{""C"": 0.01}",0.17195776043663177,False
+Dir + move + time + belt + City + Driver + Crash With,Logistic regression,2,"{""C"": 0.1}",0.19416803557556733,False
+Dir + move + time + belt + City + Driver + Crash With,Logistic regression,3,"{""C"": 1}",0.20647679378655062,False
+Dir + move + time + belt + City + Driver + Crash With,Logistic regression,4,"{""C"": 10}",0.20794797834294948,True
+Dir + move + time + belt + City + Driver + Crash With,Random forest,0,"{""min_samples_leaf"": 1, ""max_depth"": 5}",0.2061333850282353,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,1,"{""min_samples_leaf"": 1, ""max_depth"": 10}",0.20776266825953987,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,2,"{""min_samples_leaf"": 1, ""max_depth"": null}",0.21575408379309893,True
+Dir + move + time + belt + City + Driver + Crash With,Random forest,3,"{""min_samples_leaf"": 5, ""max_depth"": 5}",0.20268218357208873,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,4,"{""min_samples_leaf"": 5, ""max_depth"": 10}",0.21370265521161652,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,5,"{""min_samples_leaf"": 5, ""max_depth"": null}",0.21266231845659728,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,6,"{""min_samples_leaf"": 10, ""max_depth"": 5}",0.20117152251504944,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,7,"{""min_samples_leaf"": 10, ""max_depth"": 10}",0.20407683137342966,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,8,"{""min_samples_leaf"": 10, ""max_depth"": null}",0.20489672980903836,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,9,"{""min_samples_leaf"": 20, ""max_depth"": 5}",0.19699242924329144,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,10,"{""min_samples_leaf"": 20, ""max_depth"": 10}",0.19755360075535092,False
+Dir + move + time + belt + City + Driver + Crash With,Random forest,11,"{""min_samples_leaf"": 20, ""max_depth"": null}",0.19755360075535092,False
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,0,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.21106361045975092,False
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,1,"{""max_depth"": 3, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.23589328689221375,False
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,2,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.20720421197639224,False
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,3,"{""max_depth"": 3, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2393772754488467,False
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,4,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2183848691773049,False
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,5,"{""max_depth"": 5, ""learning_rate"": 0.03, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.250647855545362,True
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,6,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 1, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.23025049650424467,False
+Dir + move + time + belt + City + Driver + Crash With,XGBoost,7,"{""max_depth"": 5, ""learning_rate"": 0.1, ""min_child_weight"": 5, ""subsample"": 0.8, ""colsample_bytree"": 0.8}",0.2338085853857545,False

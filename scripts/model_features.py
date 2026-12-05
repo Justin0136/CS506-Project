@@ -30,10 +30,11 @@ numerical_features = [
 # encode features inside model pipeline so it only learns from training data
 # !! with_crash_partner = False to leave out Crash With feature
 
-def build_preprocessor(with_crash_partner=True):
-    categorical = categorical_features
+def build_preprocessor(with_crash_partner=True, *, categorical=None, numerical=None):
+    categorical = categorical_features if categorical is None else list(categorical)
+    numerical = numerical_features if numerical is None else list(numerical)
     if not with_crash_partner:
-        categorical = [col for col in categorical_features if col != "Crash With group"]
+        categorical = [col for col in categorical if col not in {"Crash With", "Crash With group"}]
  
     # Fill missing values with "Unknown" and group categories with fewer than 10 crashes
     categorical_steps = Pipeline([
@@ -44,7 +45,9 @@ def build_preprocessor(with_crash_partner=True):
     # Fill missing numbers with the median and add a column marking which were missing
     numerical_steps = SimpleImputer(strategy="median", add_indicator=True)
  
-    return ColumnTransformer([
-        ("categorical", categorical_steps, categorical),
-        ("numeric", numerical_steps, numerical_features)
-    ])
+    parts = []
+    if categorical:
+        parts.append(("categorical", categorical_steps, categorical))
+    if numerical:
+        parts.append(("numeric", numerical_steps, numerical))
+    return ColumnTransformer(parts)

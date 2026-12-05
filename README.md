@@ -127,13 +127,33 @@ Code: `scripts/eda_injury_rates.py` · Table: `results/injury_rates/injury_rates
 
 ### 7.2 Time trends
 
-*[Logan]*
+We counted monthly SGO crash reports and distinct crashes for ADS and Level 2 ADAS from July 2021 through August 2026. We kept the latest version of each Report ID after filtering for the engaged system, then grouped reports sharing a Same Incident ID within each release file.
+
+![Monthly unique ADS and Level 2 ADAS crashes](docs/figures/monthly_crash_counts.png)
+
+- Comparing January–July 2025 with the same months in 2026, distinct reported crashes rose from **575 to 853 for ADS** and from **615 to 1,294 for Level 2 ADAS**. August 2026 is shaded because additional reports can arrive later.
+- Multiple reports per crash were common for early ADS data. In July–December 2021, **122 ADS reports represented 69 crashes**. Level 2 report and crash counts were much closer throughout the snapshot.
+- The June 2025 reporting-rule change coincides with a dip in ADS counts. Reporting rules and fleet exposure affect these counts, and the data provide no mileage denominator for comparing safety over time.
+
+[Monthly report chart](docs/figures/monthly_report_counts.png) · [Report counts](results/time_trends/monthly_report_counts.csv) · [Crash counts](results/time_trends/monthly_crash_counts.csv) · [Methods and checks](docs/time_trends.md) · [Code](scripts/eda_time_trends.py)
 
 ### 7.3 ADS vs. Level 2 crash conditions
 
 *[Matthew]*
 
-### 7.4 Interactive visualization
+### 7.4 ADS injury rate over time
+
+Among **2,928 distinct reported ADS crashes**, **2,878** had a known, consistent injury outcome, and **281 of those involved an alleged injury (9.8%)**. We excluded 49 crashes with unknown outcomes and one with conflicting reports from the injury-rate denominator. The figures show Wilson 95% confidence intervals.
+
+![ADS injury proportion by incident year with Wilson 95% confidence intervals](docs/figures/injury_rate_by_incident_year.png)
+
+- **Incident year.** The injury proportion was **13.2% in 2022** and **8.8–10.0% in 2024–2026**. The intervals overlap, and we did not run a formal trend test. The 2021 and 2026 observations cover partial years.
+- **Vehicle model year.** The two largest groups, model years **2021 and 2024**, had similar proportions (**8.4% and 9.1%**). Model year describes the vehicle, and the reports do not identify the ADS software version.
+- **Operator.** The pooled proportions were **8.9% for Waymo** and **13.0% for other known operators**. Waymo accounted for 83–88% of reported ADS crashes in each year from 2024 onward. These proportions describe reported crashes, and differences in deployment and reporting limit comparisons of fleet safety.
+
+[Vehicle model year chart](docs/figures/injury_rate_by_model_year.png) · [Operator chart](docs/figures/injury_rate_waymo_vs_all.png) · [Results CSVs](results/time_trends/) · [Methods and checks](docs/injury_rate_trends.md) · [Code](scripts/eda_time_trends.py)
+
+### 7.5 Interactive visualization
 
 *[Logan]*
 
@@ -202,7 +222,23 @@ Code: `scripts/feature_experiments.py` · Results: `results/feature_experiments/
 
 ### 8.4 Time of day, seat belts and XGBoost
 
-*[Matthew, Logan]*
+#### City and driver/operator type experiment
+
+We added local time of day and seat-belt status to the direction-of-impact and crash-partner-movement feature set from Section 8.3. We then tested **City**, the full **Driver / Operator Type** field, and both together, each with and without **Crash With**. Logistic regression, random forest and XGBoost were fit for each of the six configurations (18 combinations).
+
+Time of day was encoded as a cyclic hour and four six-hour periods. Seat-belt answers from the two reporting forms were mapped to four common categories. The design reused the team's ADS splits and Emily's preprocessing, and built the additional features from the latest raw report for each Report ID. We selected settings and the approximately 75% recall cutoff on 2025, then refit on 2021–2025 and evaluated on 2026.
+
+| Model | Configuration selected by 2025 AP, in addition to the common features | 2026 PR-AUC (95% bootstrap interval) | Precision | Recall |
+|---|---|---:|---:|---:|
+| Logistic regression | City + Crash With | 0.329 (0.239–0.437) | 0.158 | 0.937 |
+| Random forest | City + Crash With | 0.286 (0.219–0.382) | 0.163 | 0.924 |
+| XGBoost | City + Driver + Crash With | 0.304 (0.229–0.415) | 0.151 | 0.937 |
+
+![2026 average precision for the model selected on 2025 within each configuration](results/city_driver_experiments/ap_2026_best_model_per_config.png)
+
+The best configuration **without Crash With** by 2025 AP was City with XGBoost. It scored **0.248** on 2026, compared with **0.093** for the constant-score baseline. Across all 18 combinations, the frozen cutoff caught **87–98%** of 2026 injuries while flagging **48–61%** of crashes, giving **14–18% precision**. The intervals overlap, and the experiment compares feature combinations on a 2026 set the team had already examined.
+
+[Full experiment](results/city_driver_experiments/city_driver_experiments.md) · [All configurations chart](results/city_driver_experiments/ap_2026_all_models.png) · [Results CSV](results/city_driver_experiments/model_results.csv) · [Training script](scripts/city_driver_experiments.py)
 
 ### 8.5 Occupancy and the ensemble model
 

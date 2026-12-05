@@ -1,0 +1,138 @@
+{
+  "command": "python scripts/train_injury_models.py",
+  "seed": 0,
+  "target recall": 0.75,
+  "bootstrap resamples": 2000,
+  "PR-AUC": "average precision (sklearn average_precision_score)",
+  "feature columns": {
+    "Original + Crash With": [
+      [
+        "Crash With",
+        "Roadway Type",
+        "SV Pre-Crash Movement"
+      ],
+      [
+        "SV Precrash Speed (MPH)",
+        "Weather - Clear",
+        "Weather - Cloudy",
+        "Weather - Rain",
+        "Weather - Severe Wind",
+        "Weather - Snow",
+        "Weather - Fog/Smoke/Haze Combined",
+        "Wet Surface",
+        "Model Year",
+        "Vehicle Age"
+      ]
+    ],
+    "Original, no Crash With": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement"
+      ],
+      [
+        "SV Precrash Speed (MPH)",
+        "Weather - Clear",
+        "Weather - Cloudy",
+        "Weather - Rain",
+        "Weather - Severe Wind",
+        "Weather - Snow",
+        "Weather - Fog/Smoke/Haze Combined",
+        "Wet Surface",
+        "Model Year",
+        "Vehicle Age"
+      ]
+    ],
+    "New + Crash With": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement",
+        "Crash With"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact"
+      ]
+    ],
+    "New, no Crash With": [
+      [
+        "Roadway Type",
+        "SV Pre-Crash Movement",
+        "Speed bin",
+        "CP movement"
+      ],
+      [
+        "Stopped",
+        "Bad weather",
+        "Wet Surface",
+        "SV front",
+        "SV rear",
+        "SV side",
+        "CP front",
+        "CP rear",
+        "CP side",
+        "Rear-ended while stopped",
+        "Head-on",
+        "Side impact"
+      ]
+    ],
+    "Crash With only": [
+      [
+        "Crash With"
+      ],
+      []
+    ]
+  },
+  "split checks": {
+    "train": {
+      "crashes": 1017,
+      "injuries": 101,
+      "years": [
+        2021,
+        2022,
+        2023,
+        2024
+      ]
+    },
+    "validate": {
+      "crashes": 1011,
+      "injuries": 101,
+      "years": [
+        2025
+      ]
+    },
+    "test": {
+      "crashes": 850,
+      "injuries": 79,
+      "years": [
+        2026
+      ]
+    },
+    "Report ID overlap train/validate": 0,
+    "Report ID overlap train/test": 0,
+    "Report ID overlap validate/test": 0,
+    "Same Incident ID overlap train/validate": 0,
+    "Same Incident ID overlap train/test": 0,
+    "Same Incident ID overlap validate/test": 0
+  },
+  "versions": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  }
+}
