@@ -2,230 +2,248 @@
 ### Predicting injury outcomes in automated driving system (ADS) crashes, and comparing ADS vs. Level 2 ADAS crash conditions, using NHTSA Standing General Order data
 
 **Team:** Emily Xu (emilyxu@bu.edu), Justin Shi (shij@bu.edu), Yangkai Zhou (kkzhou27@bu.edu), Matthew Chen (mdc260@bu.edu)  
-**Course:** CS 506, Fall 2026
+**Course:** CS 506, Fall 2026  
+**Presentation video:** *[YouTube link]*
 
 ---
 
-## 1. Project Description
+## 1. How to Build and Run
 
-Automated driving and its research are now expanding more than ever. Robotaxi fleets, such as Waymo and Zoox, now operate commercially in several U.S. cities, and driver-assistance systems like Tesla Autopilot, GM Super Cruise, and Ford BlueCruise are standard on millions of cars. Since 2021, NHTSA's **Standing General Order (SGO) 2021-01** has required manufacturers and operators to report crashes involving:
+> **TODO (Matthew):** Makefile commands, supported environment, and how to run the tests.
 
-- **Automated Driving Systems (ADS):** SAE Levels 3–5, where the vehicle drives itself.
+```
+make install   # install dependencies from requirements.txt
+make data      # get the raw NHTSA SGO files
+make all       # clean the data, build features, train models, make all charts
+make test      # run the tests
+```
+
+- **Supported environment:** *[e.g. Python 3.10+ on macOS and Linux - to confirm]*
+- **Tests:** *[what the tests check, and the GitHub Actions workflow that runs them on every push]*
+
+### Repository structure
+
+| Folder | Contents |
+|---|---|
+| `data/raw/` | NHTSA SGO CSV files (ADS and Level 2, archive and current) |
+| `data/processed/` | Cleaned crash tables and the train / validate / test splits |
+| `scripts/` | Cleaning, feature, EDA and modeling scripts |
+| `results/` | Result tables (CSV) written by the scripts |
+| `docs/figures/` | Charts used in this report |
+| `docs/` | NHTSA data dictionaries and detailed notes for each part of the project |
+
+### How to contribute
+
+1. Create a branch from `main` for your change.
+2. Run `make all` and `make test` before pushing, so results and tests stay up to date.
+3. Open a pull request and ask a teammate to review it before merging.
+
+---
+
+## 2. Project Description
+
+Robotaxi fleets, such as Waymo and Zoox, now operate commercially in several U.S. cities, and driver-assistance systems like Tesla Autopilot, GM Super Cruise and Ford BlueCruise are standard on millions of cars. Since 2021, NHTSA's **Standing General Order (SGO) 2021-01** has required manufacturers and operators to report crashes involving:
+
+- **Automated Driving Systems (ADS):** SAE Levels 3-5, where the vehicle drives itself.
 - **Level 2 Advanced Driver Assistance Systems (ADAS):** the system steers and controls speed, but a human must supervise.
 
-NHTSA publishes these reports as public CSV files. They are one of the only real-world, multi-manufacturer datasets on how automated vehicles crash.
+This project uses these reports to study **what conditions are associated with injury when a driverless (ADS) vehicle crashes**, and whether crash patterns differ between driverless systems and human-supervised driver assistance.
 
-This project uses that data to study **what conditions are associated with injury when a driverless (ADS) vehicle crashes**. It also examines whether crash patterns differ between fully driverless systems and human-supervised driver assistance.
+**Framing note.** The SGO data contains *only crashes*. It does not include miles driven, so it cannot tell us whether one company or system is "safer" than another, or than human drivers. All results are **conditional on a crash having occurred**.
 
-**An important framing note.** The SGO data contains *only crashes*. It does not include miles driven or trips taken, so it cannot tell us whether one company or system is "safer" than another, or than human drivers. All questions in this project are therefore **conditional on a crash having occurred**. This limitation will be stated explicitly throughout the analysis.
+## 3. Goals and Outcome
 
-## 2. Goals
-
-### Primary goal
-**Predict whether a reported ADS crash resulted in an injury, using only pre-crash and environmental conditions.**
-
-- **Scope: ADS crashes only.** Level 2 crashes are left out of the primary model for two reasons:
-  - *Their injury label is largely set by the reporting rules.* A Level 2 crash is only reportable if it involves a vulnerable road user, a fatality, an airbag deployment, or a hospital transport, so a pooled model could score well just by learning "Level 2 → injury."
-  - *Their injury field is mostly empty.* In the raw files, about 78–88% of Level 2 reports list injury severity as "Unknown," compared with under 4% of ADS reports.
-- **Target:** binary. The label is 1 if the report's highest alleged injury severity is minor, moderate, serious, or fatal, and 0 if there was no injury or only property damage. Reports with unknown severity are excluded. Roughly 10–13% of ADS reports are positive.
-- **Inputs:** conditions known before or at the moment of the crash:
-  - roadway type and the reported weather conditions;
-  - the vehicle's pre-crash movement and speed (posted speed limit is only in the 2021–2025 files, so it's used in a secondary analysis);
-  - what the vehicle collided with (vehicle, pedestrian, cyclist, fixed object).
-- **Crash-partner ablation.** Striking a vulnerable road user is itself a reporting trigger, and it is also an obvious predictor of injury. Every model is therefore reported twice, **with and without** the crash-partner feature, to show how much the other conditions predict on their own.
-- **Success criteria:**
-  - Beat a **majority-class baseline** and a **logistic regression baseline** on a held-out test set.
-  - Report **macro-F1** and **precision-recall AUC** (PR-AUC). These suit an imbalanced label; accuracy alone would be misleading.
-  - Target: at least 0.10 PR-AUC improvement over the majority baseline, **in the version without the crash-partner feature**.
-
-### Secondary goal
-**Determine whether crash conditions differ between ADS (driverless) and Level 2 ADAS (human-supervised) vehicles.**
-
-- **Measurable version:** train a classifier to predict ADS vs. Level 2 from crash conditions alone.
-  - An ROC-AUC well above 0.5 means the two systems crash under meaningfully different circumstances.
-  - Feature importances show *which* circumstances differ (e.g., urban low-speed intersections vs. highway speeds).
-- This is supported by descriptive statistics and chi-square tests on key categorical features.
-- **Interpretation.** The two groups enter the data under different reporting rules, so differences describe *reported* crashes, not all crashes. The classifier is reported with and without the crash-partner feature for the same reason as above.
-- **Level 2 injury outcomes** are summarized descriptively and always shown separately from ADS. They are never pooled into the primary model.
-
-### Fallback goal (if the primary goal proves too ambitious)
-Produce a descriptive comparison of ADS vs. Level 2 crash patterns, with a simple interpretable classifier (logistic regression or a shallow decision tree) for injury vs. no injury in ADS crashes.
-
-## 3. Data Collection Plan
-
-| Source | What it provides | How it's collected |
+| Goal | Measure | Outcome |
 |---|---|---|
-| **NHTSA SGO 2021-01 incident reports** ([nhtsa.gov](https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting)) | One row per incident report: date, city/state, manufacturer/operator, automation type, roadway, weather, pre-crash movement and speed, crash partner, injury severity, narrative | A Python script downloads the ADS and Level 2 ADAS CSV files, covering both the current release and the archived pre-June-16-2025 release, directly from NHTSA's website |
-| **Open-Meteo Historical Weather API** ([open-meteo.com](https://open-meteo.com/)) — *stretch goal only* | Historical precipitation, temperature and wind by location | NHTSA releases crash dates as month and year only (the day is withheld as PII), so only **monthly weather context** is possible. That is a weak signal next to the crash-time weather already recorded in each report, so this source is used only if time allows. Free, no API key required |
-| **NHTSA SGO data element definitions (PDF)** | Field definitions, schema change log, known data limitations | Used as documentation to guide cleaning |
+| **Primary:** predict whether a reported ADS crash resulted in an injury, using only conditions known before or at the moment of the crash | PR-AUC at least **0.10 above the baseline**, in the version **without** the crash-partner feature (Crash With) | **Met.** See Sections 8 and 9 |
+| **Secondary:** determine whether crash conditions differ between ADS and Level 2 vehicles | A classifier predicting ADS vs. Level 2 from crash conditions, well above chance | *[Matthew - see Section 8.6]* |
 
-**Collection will be fully scripted.** `make data` will download and cache all raw files, so the dataset can be rebuilt from scratch with one command. NHTSA updates the SGO data monthly. The project will **freeze a snapshot** at a fixed release date so results are reproducible.
-
-**Approximate scale:** about 3,800 ADS reports and 6,300 Level 2 ADAS reports from July 2021 to August 2026, before deduplication. The primary model uses the ADS reports (roughly 3,000 distinct crashes).
-
-## 4. Data Cleaning Plan (preliminary)
-
-The SGO data is messy, and cleaning it well is a core part of the project:
-
-1. **Schema reconciliation.** The SGO was amended in 2025, and NHTSA publishes data before and after June 16, 2025 in separate files with different columns. Columns will be mapped to a common schema:
-   - The old injury categories vs. the new, more detailed ones that split by hospitalization. Both are mapped to the same injury / no-injury label.
-   - The old and new weather and road-surface columns.
-   - Fields that exist in only one schema (e.g., `Posted Speed Limit (MPH)`) are limited to a secondary analysis. Lighting is out of scope because the post-June-2025 files don't include it.
-2. **Deduplication.** A single crash can generate several reports: the same entity may submit updated versions, and different entities (e.g., a manufacturer and an operator) may each report it. Keep only the latest `Report Version` of each `Report ID`, then collapse reports sharing NHTSA's `Same Incident ID` into one row per crash.
-3. **Redactions and missing values.** Some fields are redacted as confidential business information, and others are marked "Unknown." These become explicit missing categories rather than being silently dropped, and the analysis will check whether missingness itself correlates with the target.
-4. **Automation-type validation.** NHTSA notes that reporters have sometimes mislabeled ADS vs. Level 2 ADAS. Labels will be cross-checked against make/model and reporting entity.
-5. **Leakage prevention.** Post-crash fields (e.g., airbag deployment, towing) and the free-text narrative are excluded from the primary model's inputs because they encode the outcome.
-
-## 5. Modeling Plan (preliminary)
-
-- **Data used:** the primary injury model is trained and tested on ADS crashes only. Level 2 crashes are used for the secondary ADS vs. Level 2 comparison.
-- **Baselines:** majority-class classifier and logistic regression on one-hot encoded features.
-- **Main models:** random forest and gradient-boosted trees (XGBoost). Both handle mixed categorical and numeric data and non-linear interactions (e.g., speed × crash partner).
-- **Class imbalance:** class weighting, with a comparison against resampling (e.g., SMOTE) if time permits.
-- **Interpretability:** permutation importance and SHAP values, to identify which conditions drive injury predictions.
-- **Ablation:** each model is fit with and without the crash-partner feature (see Section 2).
-- **Stretch goals:**
-  - TF-IDF features from the crash narrative, where not redacted, as a secondary model. This will be kept clearly separate from the leakage-free primary model.
-  - Monthly weather context from Open-Meteo as extra features.
-
-## 6. Visualization Plan (preliminary)
-
-- **Interactive U.S. map of crashes** (Plotly), colored by automation type and sized by injury severity, with filters by year and manufacturer.
-- **Crash-condition comparisons:** grouped bar charts of pre-crash movement, roadway type, and crash partner for ADS vs. Level 2.
-- **Injury rate by condition (ADS crashes):** e.g., by road type, weather, speed bin, and crash partner, with confidence intervals. Level 2 is shown in a separate panel, never combined.
-- **Model performance:** precision-recall curves for all models against baselines, with and without the crash-partner feature, plus a confusion matrix and SHAP summary plots.
-- **Crash volume over time:** monthly report counts by automation type. Annotations will note that growth in reports reflects fleet growth and rule changes, not necessarily declining safety.
-
-## 7. Test Plan
-
-- **Temporal split (primary):** train on ADS crashes from 2021–2024, pick model settings on 2025 (validation set), then retrain on 2021–2025 and test once on 2026. This mimics predicting outcomes of *future* crashes and tests whether the model survives shifts in fleets and reporting rules.
-- **Uncertainty:** because the 2026 test set has only 79 injury crashes, PR-AUC is reported with a 95% range from resampling the test crashes.
-- **Grouping by crash:** reports of the same crash never appear in both train and test.
-- **Metrics:** macro-F1, PR-AUC and ROC-AUC, all compared against the baselines in Section 2. Plain accuracy is not used as a headline metric: because most crashes have no injury, a model that always predicts "no injury" would score high accuracy while learning nothing.
-  - **Macro-F1:** F1 combines *precision* (of crashes flagged as injury, how many truly were) and *recall* (of true injury crashes, how many were caught) into one score from 0 to 1. "Macro" computes F1 separately for the injury and no-injury classes and averages them equally, so the rarer injury class counts as much as the common one. This measures performance at the chosen decision threshold.
-  - **PR-AUC (precision-recall AUC):** the area under the precision-recall curve, traced across all decision thresholds. It focuses on how well the model finds the rare (injury) class. A random model scores roughly the share of injury crashes in the data, which is the baseline this project aims to beat by at least 0.10. This is the headline metric for the injury model.
-  - **ROC-AUC:** the area under the ROC curve (true-positive rate vs. false-positive rate across all thresholds). It equals the probability that the model ranks a randomly chosen positive case above a randomly chosen negative one: 0.5 is random guessing, and 1.0 is perfect. This is the main metric for the secondary goal (ADS vs. Level 2 classification), where the classes are more balanced.
-
-## 8. Timeline (~10 weeks, updated after November check-in)
-
-| Week(s) | Dates (approx.) | Tasks |
-|---|---|---|
-| 1 | Sep 28 – Oct 4 | Repo setup, data download, data dictionary review |
-| 2 | Oct 5 – Oct 11 | Freeze data snapshot; start schema merge of the pre- and post-June-2025 files |
-| 3–4 | Oct 12 – Oct 25 | Cleaning: schema merge, deduplication, missing/redacted handling. Exploratory visualizations. **October check-in** |
-| 5–6 | Oct 26 – Nov 8 | Model input prep and temporal split; time trends EDA; Level 2 cleaning |
-| 7 | Nov 9 – Nov 15 | Injury models (baseline, logistic regression, random forest, XGBoost) with Crash With ablation; ADS vs. Level 2 classifier; injury rate trends |
-| 8 | Nov 16 – Nov 22 | **November check-in (Nov 19)** |
-| 9 | Nov 23 – Nov 29 | Feature engineering from check-in feedback (direction of impact, other vehicle's movement); recall-focused cutoff *(Thanksgiving week)* |
-| 10 | Nov 30 – Dec 2 | Add new features to the main models; confusion matrix; ensembling. Team meeting ~Dec 2 |
-| 10 | Dec 3 – Dec 5 | Interactive map and final plots; Makefile, tests, GitHub Actions workflow; README final report |
-| 10 | Dec 5 – Dec 9 | Record and upload 10-minute presentation; final polish. **Due Dec 9** |
-
-## 9. Known Limitations
-
-- **No exposure data.** Crash counts cannot be converted into crash *rates*, so no conclusions will be drawn about which system or company is safest overall.
-- **Reporting bias.** Reporting thresholds differ between ADS and Level 2 ADAS.
-  - ADS crashes are reportable even for property damage or a tow-away.
-  - Level 2 crashes are reportable only if they involve a vulnerable road user, a fatality, an airbag deployment, or a hospital transport.
-  - As a result, Level 2 crashes skew severe *by construction*. The primary injury model therefore uses ADS crashes only, and Level 2 results are always reported separately.
-  - Striking a vulnerable road user is a reporting trigger for both groups, so the crash-partner feature is partly a selection effect. Results are reported with and without it.
-  - Manufacturers also learn about crashes in different ways (live telematics vs. customer complaints), so the two populations are not directly comparable.
-- **Narrower scope.** Findings about injury apply to reported ADS crashes, which are mostly robotaxis on city streets and intersections. They do not generalize to Level 2 driver-assistance crashes.
-- **Self-reported and unverified data.** Injury severity is *alleged* by the reporting entity and may be incomplete or later revised.
-- **Redactions.** Some fields are withheld as confidential business information, which limits the available features for some manufacturers.
+- **ADS crashes only for the injury model.** A Level 2 crash is only reportable if it involves a vulnerable road user, a fatality, an airbag deployment or a hospital transport, so its injury label is largely set by the reporting rules. About 78-88% of Level 2 reports also list injury severity as "Unknown," compared with under 4% of ADS reports.
+- **Target:** 1 if the highest alleged injury severity is minor, moderate, serious or fatal; 0 if no injury or property damage only. Reports with unknown severity are excluded. About 10% of ADS crashes are injuries.
+- **Crash-partner ablation.** Hitting a pedestrian or cyclist is both a reporting trigger and an obvious predictor of injury, so every injury model is reported **with and without** Crash With.
 
 ---
 
-## Revisions After Proposal Feedback (October 2026)
+## 4. Data Collection
 
-- **Primary model is now ADS-only.** For Level 2, the injury label is close to being determined by the reporting criteria, and most Level 2 reports leave injury severity unknown.
-- **Results are reported separately by automation type from the start.** Level 2 crashes are used for the ADS vs. Level 2 comparison, not for injury prediction.
-- **Crash-partner ablation added,** because hitting a pedestrian or cyclist is both a reporting criterion and a predictor of injury.
-- **Open-Meteo monthly weather moved to a stretch goal.** The reports already record crash-time weather.
-
----
-
-## Revisions After October Check-In
-
-- **Time trends added to the secondary analysis:** how crash patterns and injury rates change over time and with newer vehicles (incident year, model year, vehicle age, and a Waymo-only comparison). Without mileage data, this cannot show that newer technology is safer.
-- **Level 2 cleaning keeps all crashes** for the ADS vs. Level 2 comparison; injury is only analyzed where it is known.
-
-### Model input prep
-- Added incident year, model year (joined from the raw ADS files by Report ID) and vehicle age.
-- Split by incident year: train on 2021–2024 (1,017 crashes, 101 injuries), validate on 2025 (1,011 crashes, 101 injuries), test on 2026 Jan–Aug (850 crashes, 79 injuries). No crash appears in more than one split.
-- Incident year is used for the split but not as a model feature, since every 2026 test crash would have a year the model never trained on.
-- Shared encoding step in `scripts/model_features.py`, with an option to leave out Crash With. Details: `docs/model_input_prep.md`.
-
-### ADS injury models
-- Baseline ("no injury"), logistic regression, random forest and XGBoost, each with and without Crash With. Class weighting handles the ~10% injury rate.
-- Settings picked by PR-AUC on 2025, then each model is retrained on 2021–2025 and scored once on 2026.
-
-| Model | Crash With | PR-AUC (95% range) | ROC-AUC | Macro-F1 |
-|---|---|---|---|---|
-| Baseline | either | 0.09 | 0.50 | 0.48 |
-| Logistic regression | with | 0.18 (0.12–0.26) | 0.65 | 0.49 |
-| Random forest | with | 0.16 (0.12–0.23) | 0.66 | 0.50 |
-| XGBoost | with | 0.18 (0.13–0.26) | 0.66 | 0.55 |
-| Logistic regression | without | 0.11 (0.09–0.15) | 0.57 | 0.44 |
-| Random forest | without | 0.11 (0.09–0.15) | 0.59 | 0.48 |
-| XGBoost | without | 0.10 (0.08–0.15) | 0.54 | 0.52 |
-
-- **With Crash With,** the models roughly double the baseline PR-AUC (0.18 vs. 0.09). Logistic regression, random forest and XGBoost are tied within the 95% ranges.
-- **Without Crash With,** no model is reliably better than the baseline, so the target of +0.10 PR-AUC without the crash-partner feature is not met so far.
-- **Feature importance** (random forest, permutation on 2026): Crash With dominates. Speed, model year and vehicle age did not help on 2026.
-- **XGBoost** scores much higher on training data than on validation, a sign of overfitting with only ~200 injury crashes to learn from.
-- Details: `docs/models.md`, `docs/XGB+lv2.md`.
-
-### ADS vs. Level 2 classifier
-- `level2_model.csv` now has 4,669 crashes (previously 590), including those with unknown injury.
-- A classifier predicts ADS vs. Level 2 from crash conditions only (Crash With, roadway type, pre-crash movement and speed, weather, wet surface). Injury, dates and IDs are left out. Reports of the same crash stay in the same split.
-- A random forest, chosen on the validation set, reaches 0.94 macro-F1 on the held-out test set (majority baseline 0.38), so ADS and Level 2 vehicles crash under very different reported conditions.
-- Level 2 reports have far more "Unknown" values than ADS reports, which the model can also pick up on.
-- Details: `docs/XGB+lv2.md`.
-
-### Injury rate trends
-- ADS injury rate (share of reported crashes with an injury) by incident year, by model year, and Waymo vs. non-Waymo, with 95% confidence intervals.
-- **Incident year:** no clear trend. About 13% in 2022 and 9–10% in 2024–2026, with overlapping intervals.
-- **Model year:** model years 2021 and 2024 (most of the data) are similar, 8.4% vs. 9.1%. Older model years are small groups from other operators.
-- **Waymo vs. non-Waymo:** 8.9% vs. 13.0% among reported crashes. Waymo is 83–88% of ADS crashes since 2024, so the overall ADS trend mostly follows Waymo.
-- Without mileage data these are not crash rates, and they do not show that newer vehicles or any company are safer.
-- Details: `docs/injury_rate_trends.md`.
-
----
-
-## Revisions After November Check-In
-
-### New features for injury prediction
-- Check-in feedback: Crash With was the only strong feature, so new features were engineered from columns in the raw ADS files. Same setup as the models above.
-- **Direction of impact:** which side of each vehicle was hit (front, rear, side), plus head-on, side impact and rear-ended while stopped (from the `SV/CP Contact Area` columns).
-- **Other vehicle's movement:** what the crash partner was doing just before the crash (from `CP Pre-Crash Movement`).
-- Also tested: speed bins, a stopped flag, one bad-weather flag, Waymo, driverless, state, and number of impact points.
-
-| Feature set (best model, 2026) | PR-AUC (95% range) |
+| Source | What it provides |
 |---|---|
-| Baseline | 0.09 |
-| Current features (no Crash With) | 0.11 (0.09–0.15) |
-| Direction of impact + other vehicle's movement | 0.20 (0.15–0.27) |
-| Direction + movement + number of impact points | 0.24 (0.18–0.33) |
-| Crash With only | 0.15 (0.11–0.22) |
-| Direction + movement + Crash With | 0.25 (0.18–0.35) |
+| **NHTSA SGO 2021-01 incident reports** ([nhtsa.gov](https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting)) | One row per crash report: date (month and year), city and state, operator, roadway, weather, pre-crash movement and speed, crash partner, contact areas, injury severity |
+| **NHTSA SGO data element definitions** (`docs/data_dictionary_archive.pdf`, `docs/data_dictionary_current.pdf`) | Field definitions and the schema change in June 2025 |
 
-- **Without Crash With,** the new features raise PR-AUC from 0.11 to 0.20, meeting the +0.10 target. They also beat Crash With alone (0.15): how the crash happened matters more than what was hit.
-- Speed bins, weather, Waymo, driverless and state added little.
-- Number of impact points scores higher (0.24) but may partly reflect crash severity, so whether to use it is still to be decided.
-- **Recall check:** with a cutoff picked on 2025 to catch about 75% of injuries, the direction + movement random forest catches 91% of 2026 injuries while flagging 57% of crashes (precision 15%). The current features flag 71% of crashes for similar recall (precision 12%).
-- Details: `docs/feature_experiments.md`.
+- **Files used:** `ADS_archive.csv`, `ADS_current.csv`, `ADAS_archive.csv`, `ADAS_current.csv`. NHTSA splits reports into an archive (before June 16, 2025) and a current release, with different columns.
+- **Snapshot:** reports from July 2021 to August 2026, frozen so results are reproducible.
+- **Scale:** about 3,800 ADS and 6,300 Level 2 reports before deduplication; 2,878 distinct ADS crashes after cleaning.
+- *[TODO (Matthew): how `make data` gets the files]*
+
+## 5. Data Cleaning
+
+> **TODO (Justin, Matthew):** review and add details. Full notes: `docs/ads_cleaning.md`, `docs/Lv2Cleaning+Comparisons.md`.
+
+**ADS crashes** (`scripts/clean_ads.py` → `data/processed/ads_model.csv`):
+- Kept reports where the engaged system was ADS, and the latest version of each Report ID.
+- Collapsed reports of the same crash using NHTSA's Same Incident ID, preferring reports with known injury and more complete fields. One crash with contradictory injury labels was removed.
+- Mapped the archive and current schemas to common weather, road-surface and injury columns.
+- Excluded post-crash fields (airbag deployment, towing) and the narrative text from the model inputs, since they encode the outcome.
+- Result: 2,878 crashes, 281 with an injury (9.8%).
+
+**Train / validate / test split** (`scripts/prepare_ads_model.py`): train on 2021-2024 (1,017 crashes, 101 injuries), validate on 2025 (1,011 crashes, 101 injuries), test on 2026 Jan-Aug (850 crashes, 79 injuries). No crash appears in more than one split.
+
+**Level 2 crashes:** *[Matthew]*
+
+## 6. Feature Extraction
+
+All features come from columns in the SGO reports. SV = subject vehicle (the automated vehicle); CP = crash partner (what it hit).
+
+| Feature | Built from | Notes |
+|---|---|---|
+| Crash With, grouped Crash With | `Crash With` | Grouped into person, motorcycle, car, big vehicle, object, other |
+| SV pre-crash movement, speed, speed group, stopped flag | `SV Pre-Crash Movement`, `SV Precrash Speed (MPH)` | Most ADS crashes happen at 0 mph |
+| **Direction of impact** | `SV Contact Area - …`, `CP Contact Area - …` | Front, rear and side flags for each vehicle, plus head-on (both fronts hit), side impact and rear-ended while stopped |
+| **Other vehicle's movement** | `CP Pre-Crash Movement` | What the crash partner was doing just before the crash (going straight, backing, parked, …) |
+| Occupancy | Passengers-belted field | *[Justin]* |
+| Time of day, seat-belt status | `Incident Time (24:00)`, passengers-belted field | *[Matthew]* |
+
+- **Dropped:** weather, wet surface, model year and vehicle age showed little or no link to injury and did not improve predictions.
+- *[TODO (Justin, Matthew): confirm the final feature list in `scripts/model_features.py`]*
+
+---
+
+## 7. Data Visualization
+
+### 7.1 Injury rate by crash condition
+
+![ADS injury rate by condition](docs/figures/injury_rates.png)
+
+Share of ADS crashes with an injury, by condition (2,878 crashes; groups under 30 crashes left out). The dashed line is the overall rate, 9.8%.
+
+- **Crash partner is the strongest signal:** cyclist 41% and motorcycle 26%, compared with about 10-11% for cars, SUVs and vans, and 1-3% for buses and heavy trucks.
+- **Road type:** intersection 12%, street 10%, parking lot 2%.
+- **Speed:** 55% of crashes happen at 0 mph (the ADS vehicle was stopped), with a 9% injury rate. The rate peaks at 11-25 mph (13%).
+- **Weather barely matters:** clear 10%, cloudy 8%, rain 7%. Most crashes are in California, Arizona and Texas, where weather varies little.
+- Apart from crash partner, these conditions vary by only a few points, which suggested that predicting injury without Crash With would be hard (Section 8.2).
+
+Code: `scripts/eda_injury_rates.py` · Table: `results/injury_rates/injury_rates.csv`
+
+### 7.2 Time trends
+
+*[Logan]*
+
+### 7.3 ADS vs. Level 2 crash conditions
+
+*[Matthew]*
+
+### 7.4 Interactive visualization
+
+*[Logan]*
+
+---
+
+## 8. Modeling
+
+### 8.1 Setup
+
+- **Temporal split:** settings are picked on 2025, then each model is retrained on 2021-2025 and scored **once** on 2026. This mimics predicting future crashes as fleets and reporting rules change.
+- **Class imbalance:** about 10% of crashes are injuries, so models use class weighting.
+- **Metrics:**
+  - **PR-AUC (main metric):** the area under the precision-recall curve. It measures how well the model ranks injury crashes above non-injury ones. Guessing scores the injury rate (0.09 on 2026).
+  - **95% range:** the 2026 test set has only 79 injuries, so PR-AUC is reported with a range from resampling the test crashes.
+  - **ROC-AUC:** the chance that a random injury crash is ranked above a random non-injury crash (0.5 = guessing).
+  - **Recall and precision at a cutoff:** a cutoff is picked on 2025 to catch about 75% of injuries, then applied to 2026. Recall = share of injuries caught; precision = share of flagged crashes that were injuries. Missing an injury is worse than a false alarm, so recall matters most.
+  - Plain accuracy is not used: always predicting "no injury" would be 90% accurate while learning nothing.
+
+### 8.2 First models and the Crash With ablation
+
+Baseline (always "no injury"), logistic regression, random forest and XGBoost, using crash partner, roadway type, pre-crash movement, speed, weather, wet surface, model year and vehicle age.
+
+| Model (2026 test set) | Crash With | PR-AUC (95% range) | ROC-AUC |
+|---|---|---|---|
+| Baseline | either | 0.09 | 0.50 |
+| Logistic regression | with | 0.18 (0.12-0.26) | 0.65 |
+| Random forest | with | 0.16 (0.12-0.23) | 0.66 |
+| XGBoost | with | 0.18 (0.13-0.26) | 0.66 |
+| Logistic regression | without | 0.11 (0.09-0.15) | 0.57 |
+| Random forest | without | 0.11 (0.09-0.15) | 0.59 |
+| XGBoost | without | 0.10 (0.08-0.15) | 0.54 |
+
+- **With Crash With,** the models roughly double the baseline (0.18 vs. 0.09). The three models are tied within their ranges; with about 200 injury crashes to learn from, extra model flexibility didn't help.
+- **Without Crash With,** no model was reliably better than the baseline, so the +0.10 goal was **not met** with these features. Permutation importance showed Crash With dominating, while speed, model year and vehicle age didn't help.
+- This matched the EDA (Section 7.1) and showed that better features, not more complex models, were needed.
+
+Code: `scripts/train_models.py` (since updated to the final features)
+
+### 8.3 Feature engineering
+
+New features were built from report columns the first models didn't use, and each set was tested with logistic regression and random forest (settings picked on 2025, retrained on 2021-2025, tested once on 2026).
+
+![Feature experiments](docs/figures/feature_experiments.png)
+
+| Feature set (no Crash With unless noted) | PR-AUC (95% range) |
+|---|---|
+| First models' features | 0.11 (0.09-0.15) |
+| Simplified (speed groups, stopped flag, one bad-weather flag) | 0.12 (0.09-0.17) |
+| + direction of impact | 0.18 (0.14-0.25) |
+| + other vehicle's movement | 0.19 (0.14-0.26) |
+| + context (Waymo, driverless, state) | 0.13 (0.10-0.18) |
+| Direction of impact + other vehicle's movement | 0.20 (0.15-0.27) |
+| Direction + movement + number of impact points | 0.24 (0.18-0.33) |
+| Crash With only | 0.15 (0.11-0.22) |
+| Direction + movement + Crash With | 0.25 (0.18-0.35) |
+
+- **Direction of impact and the other vehicle's movement met the goal.** Without Crash With, PR-AUC rose from 0.11 to 0.20, which is +0.11 over the baseline. The low end of the new range (0.15) is above the old score.
+- **How the crash happened predicts injury better than what was hit:** 0.20, compared with 0.15 for Crash With alone.
+- **Why they work:** injury rates range from about 2-3% when the other vehicle was backing up or passing, to about 15% when it was going straight. Head-on crashes have a 17% injury rate, compared with about 9% for other crashes.
+- **What didn't help:** simplified speed and weather features, Waymo, driverless and state.
+- **Number of impact points** scores higher (0.24), but more areas hit partly means a more violent crash, so it is borderline as a pre-crash feature.
+- **Recall check:** with the 2025 cutoff, direction + movement catches 91% of 2026 injuries while flagging 57% of crashes (precision 15%). The first models' features had to flag 71% of crashes to catch about 90% (precision 12%).
+- The time-of-day and seat-belt rows in the chart are covered in Section 8.4.
+
+Code: `scripts/feature_experiments.py` · Results: `results/feature_experiments/feature_set_results.csv`
+
+### 8.4 Time of day, seat belts and XGBoost
+
+*[Matthew, Logan]*
+
+### 8.5 Occupancy and the ensemble model
+
+*[Justin]*
+
+### 8.6 ADS vs. Level 2 classifier
+
+*[Matthew]*
+
+---
+
+## 9. Results
+
+*[Justin, Matthew: final model results and confusion matrix]*
+
+- **Primary goal met:** engineered features raised PR-AUC without Crash With from 0.11 to 0.20 (Section 8.3). *[Final model numbers]*
+- **Secondary goal:** *[Matthew]*
+
+## 10. Limitations
+
+- **No exposure data.** Crash counts can't be turned into crash rates, so no conclusions are drawn about which system or company is safest.
+- **Reporting bias.** ADS crashes are reportable even for property damage, while Level 2 crashes are reportable only if severe, so Level 2 results are always kept separate. Hitting a vulnerable road user is a reporting trigger for both, so Crash With is partly a selection effect.
+- **Small test set.** Only 79 injuries in 2026 (January-August), so ranges are wide and differences of a few points are within noise.
+- **When features are known.** Contact areas are filled in after the crash, but they describe how the crash happened, not what happened to the people. Number of impact points partly measures crash severity, so it is borderline.
+- **Self-reported data.** Injury severity is *alleged* by the reporting company and may be incomplete or later revised. Some fields are redacted as confidential business information.
+- **Narrow scope.** Findings apply to reported ADS crashes, which are mostly robotaxis on city streets, and don't generalize to Level 2 driver assistance.
+
+---
+
+## Changes Based on Feedback
+
+- **Proposal:** made the injury model ADS-only and added the with/without Crash With comparison, because Level 2 injury labels are largely set by the reporting rules.
+- **October check-in:** added time trends (incident year, model year, Waymo vs. others) to the secondary analysis.
+- **November check-in:** the first features barely beat guessing without Crash With, so we engineered new features, tried ensembling, and picked a cutoff focused on catching injuries (recall).
 
 ---
 
 ## AI Use Disclosure
 
-This project used Claude (Anthropic) as an assistant during the proposal stage for:
-- editing the proposal README, including making sure all sections align with the project requirements;
-- reviewing the NHTSA data dictionaries to identify relevant fields and schema differences.
+This project used Claude (Anthropic) as an assistant for:
+- editing the proposal and this README, including checking that sections align with the project requirements;
+- reviewing the NHTSA data dictionaries to identify relevant fields and schema differences;
 
-All AI-assisted content was checked against primary sources (NHTSA documentation and data files).
-
----
-
-*Build, run, and test instructions will be added here as the codebase is developed. The final version of this README will serve as the project report.*
+All AI-assisted content was checked against primary sources (NHTSA documentation and data files) and by running the code.
