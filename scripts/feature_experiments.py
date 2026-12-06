@@ -114,7 +114,8 @@ CRASH_WITH_GROUP = {
 
 def build(df):
     # add the extra raw columns by matching Report ID
-    df = df.join(extra, on="Report ID")
+    # splits already have some of these columns
+    df = df.drop(columns=extra.columns, errors="ignore").join(extra, on="Report ID")
     speed = df["SV Precrash Speed (MPH)"]
     # most ADS crashes happen at 0 mph, so stopped gets its own flag
     df["Stopped"] = (speed == 0).astype(int)
