@@ -200,7 +200,7 @@ Among **2,928 distinct reported ADS crashes**, **2,878** had a known, consistent
 
 ### 7.5 Interactive visualization
 
-*[Logan]*
+[Explore the Interactive Results](https://logan-yk.github.io/cs506-crash-visualization/)
 
 ---
 
