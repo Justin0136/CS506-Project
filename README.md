@@ -17,7 +17,8 @@ make prepare     - Create train/validation/test splits
 make build       - Run cleaning and data preparation
 make train       - Build data and train the main models
 make test        - Run automated tests (using pytest)
-make all         - Run the complete project workflow
+make level2      - Build and train the level 2 vs ADS model
+make all         - Run the complete project workflow (including scripts used to generate graphs in the readme)
 ```
 - To reproduce our data cleaning and modeling workflow, download the full datasets in data/raw, then make install and make train, or make all.
 
@@ -368,7 +369,7 @@ Code: `scripts/ensemble_injury_model.py` (models), `scripts/compare_model_ideas.
 As a secondary goal, we wanted to build a model to distinguish between ADS and level 2 reports. This would allow us to further understand reporting biases between the two systems. Since these models are not dependent on injury label, we also added back in unknown injury label valued rows from the level 2 raw data (injury was not used as a feature). These additions took us from n = 600 to n = 4669 rows for level 2, to become more comparable with ADS where n = 2878.
 
 | Model | Validation Macro-F1 (with Crash With) | Validation Macro-F1 (without Crash With) |
-|---|---:|
+|---|---|---|
 | Majority baseline | 0.3820 | 0.3820 |
 | Logistic Regression | 0.9253 |0.9191 |
 | Random Forest | **0.9339** | **0.9260** |
