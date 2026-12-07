@@ -3,7 +3,8 @@
 
 **Team:** Emily Xu (emilyxu@bu.edu), Justin Shi (shij@bu.edu), Yangkai Zhou (kkzhou27@bu.edu), Matthew Chen (mdc260@bu.edu)  
 **Course:** CS 506, Fall 2026  
-**Presentation video:** *[YouTube link]*
+**Presentation video:** *[YouTube link]*  
+**Interactive results site:** https://logan-yk.github.io/cs506-crash-visualization/
 
 ---
 
@@ -200,7 +201,14 @@ Among **2,928 distinct reported ADS crashes**, **2,878** had a known, consistent
 
 ### 7.5 Interactive visualization
 
-*[Logan]*
+**Site:** https://logan-yk.github.io/cs506-crash-visualization/
+
+The interactive site lets readers explore the project results in the browser ("crash partner" on the site means Crash With):
+- **Final results:** the final ensemble and each model's 2026 PR-AUC, with and without Crash With.
+- **Feature catalog:** the inputs and scores for every feature set tested.
+- **Thresholds:** move the cutoff to see how many injuries are caught and how many crashes are flagged.
+- **Crash data:** injury rates by crash partner, roadway type, speed, weather, occupancy, year and operator.
+- **ADS vs. Level 2:** the report-source classifier results.
 
 ---
 
