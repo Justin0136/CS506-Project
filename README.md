@@ -114,7 +114,7 @@ This project uses these reports to study **what conditions are associated with i
 
 **Train / validate / test split** (`scripts/prepare_ads_model.py`): train on 2021-2024 (1,017 crashes, 101 injuries), validate on 2025 (1,011 crashes, 101 injuries), test on 2026 Jan-Aug (850 crashes, 79 injuries). No crash appears in more than one split, and the injury rate is about 10% in each. We split by year instead of randomly so the models are always tested on crashes that happened after the ones they learned from. This is closer to how the model would actually be used, which is predicting future crashes. The same script also joins extra columns from the raw files by Report ID and builds the engineered features in Section 6. Full notes: `docs/model_input_prep.md`.
 
-**Level 2 crashes:** 
+**Level 2 crashes:** (`scripts/lv2cleaning.py` → `data/processed/level2_model.csv`)
 - Level 2 cleans similarly to ADS, with deduplication, collapsed weather data, and yes/no injury labels. See ADS crashes section for information.
 - Additional level 2 cleaning:
   - Some strangely labeled injury IDs were double counted (such as " ")
@@ -184,7 +184,7 @@ After data cleaning, we counted and compared features for ADS and Level 2, and a
 - Looking at the ADS side, reports involving a non-motorist or another passenger car were much more likely to result in an injury, while reports involving larger vehicles such as a bus or heavy truck resulted in a greater amount of no-injury labels.
 - For graphs on other features such as roadway type (informative feature) and weather (uninformative feature) take a look at results/lvl2-plots.
 
-Code: `scripts/crash_with_comparisons.py`, `crash_with_injury.py`
+Code: `scripts/crash_with_comparisons.py`, `scripts/crash_with_injury.py`
 
 ### 7.4 ADS injury rate over time
 
