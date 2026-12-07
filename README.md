@@ -117,8 +117,8 @@ This project uses these reports to study **what conditions are associated with i
 **Level 2 crashes:** (`scripts/lv2cleaning.py` → `data/processed/level2_model.csv`)
 - Level 2 cleans similarly to ADS, with deduplication, collapsed weather data, and yes/no injury labels. See ADS crashes section for information.
 - Additional level 2 cleaning:
-  - Some strangely labeled injury IDs were double counted (such as " ")
-  - Checking to make sure level 2 values are valid
+  - Some Level 2 reports have a blank Same Incident ID. Grouping by incident ID would wrongly merge them into one crash, so these reports were kept separately.
+  - Removed incidents whose reports gave contradictory injury labels, and checked that Level 2 values are valid.
 
 ## 6. Feature Extraction
 
@@ -171,7 +171,7 @@ We counted monthly SGO crash reports and distinct crashes for ADS and Level 2 AD
 
 ### 7.3 ADS vs. Level 2 crash conditions
 
-After data cleaning, we counted and compared features for ADS and Level 2, and also served to help understand which features may be the most useful for our model later in the project's timeline. To illustrate this, we will look at the Crash With feature, which turned out to be a crucial feature for our initial model. For each feature we there is a "counts" graph which is the raw counts, and a "normalized" graph which normalizes each value to account for data size (ADS n = 2878 vs Level 2 n = 600). We then also split each feature by injury label to see if that feature is useful at predicting injury.
+After data cleaning, we counted and compared features for ADS and Level 2, and also served to help understand which features may be the most useful for our model later in the project's timeline. To illustrate this, we will look at the Crash With feature, which turned out to be a crucial feature for our initial model. For each feature there is a "counts" graph which is the raw counts, and a "normalized" graph which normalizes each value to account for data size (ADS n = 2878 vs Level 2 n = 600). We then also split each feature by injury label to see if that feature is useful at predicting injury.
 
 ![normalized CW](results/lvl2-plots/crashed_with_normalized.png)
 - This is the normalized graph comparing ADS and level 2 on the Crash With feature. The x axis is the labels, and the y axis are the percentages of each dataset containing that label.
@@ -284,7 +284,7 @@ To continue improving on our model, we went back to the original reports and add
 | Direction + movement + Crash With + time + belt status | 0.32 (0.23-0.42)|
 
 - These two features were both important additions, as individually, they performed better than our initial model features (without Crash With), almost performed as well as Crash With only, and adding both with our best features so far (direction, movement, and crash with) created the best performing model so far at 0.32 (and 0.23 up from baseline).
-- We since we grouped time of day into rush hour times and down times, we expected to see an improvement in predicting injury label due to higher rates of crashes during rush hour than at night. 
+- Since we grouped time of day into rush hour times and down times, we expected to see an improvement in predicting injury label due to higher rates of crashes during rush hour than at night. 
 - We expected seatbelts to help our model perform better, since seatbelts are known to help prevent injuries during car crashes. Seatbelt status also encoded information about if anyone was in the car, and helps account for this feature here. 
 - These predictions were done on our initial LR, RF, and XGB models. See more information in section 8.6.
 
@@ -298,7 +298,7 @@ Code: `scripts/feature_experiments.py` · Results: `results/feature_experiments/
 ![pr curves](docs/figures/pr_curves.png)
 
 - XGBoost did not perform much better than logistic regression, but does have a distinctly different PR curve.
-- Some internal tests showed that XGB had must better results on the training data vs the validation data:
+- Some internal tests showed that XGB had much better results on the training data vs the validation data:
 
 ![train vs valid](docs/figures/training_vs_validation_pr_auc.png)
 
@@ -380,8 +380,8 @@ As a secondary goal, we wanted to build a model to distinguish between ADS and l
 
 | Model | Crash With | PR-AUC (95% range) | ROC-AUC | Macro-F1 |
 |---|---|---|---|---|
-| Random Forest | with | 0.992 (0.990–0.995) | 0.987 | 0.936 |
-| Random Forest | without | 0.991 (0.988–0.994) | 0.985 | 0.933 |
+| Random Forest | with | 0.992 (0.990-0.995) | 0.987 | 0.936 |
+| Random Forest | without | 0.991 (0.988-0.994) | 0.985 | 0.933 |
 
 - To ensure that we had relevant features we also looked at each feature's importance by shuffling them out individually:
 
