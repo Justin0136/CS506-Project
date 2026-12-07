@@ -183,6 +183,8 @@ After data cleaning, we counted and compared features for ADS and Level 2, and a
 - Looking at the ADS side, reports involving a non-motorist or another passenger car were much more likely to result in an injury, while reports involving larger vehicles such as a bus or heavy truck resulted in a greater amount of no-injury labels.
 - For graphs on other features such as roadway type (informative feature) and weather (uninformative feature) take a look at results/lvl2-plots.
 
+Code: `scripts/crash_with_comparisons.py`, `crash_with_injury.py`
+
 ### 7.4 ADS injury rate over time
 
 Among **2,928 distinct reported ADS crashes**, **2,878** had a known, consistent injury outcome, and **281 of those involved an alleged injury (9.8%)**. We excluded 49 crashes with unknown outcomes and one with conflicting reports from the injury-rate denominator. The figures show Wilson 95% confidence intervals.
