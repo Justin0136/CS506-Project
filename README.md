@@ -94,11 +94,14 @@ This project uses these reports to study **what conditions are associated with i
 - **Files used:** `ADS_archive.csv`, `ADS_current.csv`, `ADAS_archive.csv`, `ADAS_current.csv`. NHTSA splits reports into an archive (before June 16, 2025) and a current release, with different columns.
 - **Snapshot:** reports from July 2021 to August 2026, frozen so results are reproducible.
 - **Scale:** about 3,800 ADS and 6,300 Level 2 reports before deduplication; 2,878 distinct ADS crashes after cleaning.
-- *[TODO (Matthew): how `make data` gets the files]*
+- Data acquisition: The raw datasets are downloaded manually from the NHTSA Standing General Order Crash Reporting page. Place the downloaded CSV files in data/raw/ using their original filenames:
+  - ADS_archive.csv
+  - ADS_current.csv
+  - ADAS_archive.csv
+  - ADAS_current.csv
+- The Makefile does not automate data downloads. Once the raw files are in place, make clean-data runs the ADS data cleaning script.
 
 ## 5. Data Cleaning
-
-> **TODO (Matthew):** add Level 2 details. Full notes: `docs/Lv2Cleaning+Comparisons.md`.
 
 **ADS crashes** (`scripts/clean_ads.py` → `data/processed/ads_model.csv`):
 - Kept reports where the engaged system was ADS, and the latest version of each Report ID.
@@ -110,7 +113,11 @@ This project uses these reports to study **what conditions are associated with i
 
 **Train / validate / test split** (`scripts/prepare_ads_model.py`): train on 2021-2024 (1,017 crashes, 101 injuries), validate on 2025 (1,011 crashes, 101 injuries), test on 2026 Jan-Aug (850 crashes, 79 injuries). No crash appears in more than one split, and the injury rate is about 10% in each. We split by year instead of randomly so the models are always tested on crashes that happened after the ones they learned from. This is closer to how the model would actually be used, which is predicting future crashes. The same script also joins extra columns from the raw files by Report ID and builds the engineered features in Section 6. Full notes: `docs/model_input_prep.md`.
 
-**Level 2 crashes:** *[Matthew]*
+**Level 2 crashes:** 
+- Level 2 cleans similarly to ADS, with deduplication, collapsed weather data, and yes/no injury labels. See ADS crashes section for information.
+- Additional level 2 cleaning:
+  - Level 2 double counting " " labeled injury IDs
+  - Checking to make sure level 2 values are valid
 
 ## 6. Feature Extraction
 
@@ -123,7 +130,7 @@ All features come from columns in the SGO reports. SV = subject vehicle (the aut
 | **Direction of impact** | `SV Contact Area - …`, `CP Contact Area - …` | Front, rear and side flags for each vehicle, plus head-on (both fronts hit), side impact and rear-ended while stopped |
 | **Other vehicle's movement** | `CP Pre-Crash Movement` | What the crash partner was doing just before the crash (going straight, backing, parked, …) |
 | **Occupancy** | `SV Were All Passengers Belted?` (archive), `Were All Passengers Belted?` (current) | 1 if anyone was inside the ADS vehicle, 0 if the report says there were no passengers. Both files have a "no passengers" answer, just worded differently |
-| Time of day, seat-belt status | `Incident Time (24:00)`, passengers-belted field | *[Matthew]* |
+| Time of day, seat-belt status | `Incident Time (24:00)`, passengers-belted field | Time of day binned into morning rush(7am-9:59am), midday (10am-2:59pm), evening rush (3pm-7:59pm), and night (8pm-6:59am); Categorized seatbelt status as all seatbelts on, 1 or more seatbelts off, or no passengers |
 
 - **Dropped:** weather, wet surface, model year and vehicle age showed little or no link to injury and did not improve predictions.
 - **Final feature list** (`scripts/model_features.py`, used by all injury models):
@@ -163,7 +170,18 @@ We counted monthly SGO crash reports and distinct crashes for ADS and Level 2 AD
 
 ### 7.3 ADS vs. Level 2 crash conditions
 
-*[Matthew]*
+After data cleaning, we counted and compared features for ADS and Level 2, and also served to help understand which features may be the most useful for our model later in the project's timeline. To illustrate this, we will look at the Crash With feature, which turned out to be a crucial feature for our initial model. For each feature we there is a "counts" graph which is the raw counts, and a "normalized" graph which normalizes each value to account for data size (ADS n = 2878 vs Level 2 n = 600). We then also split each feature by injury label to see if that feature is useful at predicting injury.
+
+![normalized CW](results/lvl2-plots/crashed_with_normalized.png)
+- This is the normalized graph comparing ADS and level 2 on the Crash With feature. The x axis is the labels, and the y axis are the percentages of each dataset containing that label.
+- Large visual differences in reporting rates for labels such as "Animal", "Other fixed object", "Passenger Car", and "SUV" suggest that we are able to understand reporting differences between ADS and level 2. See section 8.7 for more information.
+
+![Injury normalized CW](results/lvl2-plots/normalized_injury_crash_with_comparison.png)
+![No injury normalized CW](results/lvl2-plots/normalized_no_injury_crash_with_comparison.png)
+- These are the normalized graphs, but with each dataset split by injury label. 
+- We again see that ADS and level 2 have distinct Crash With patterns, but by splitting on injury label (injury = 1, no injury = 0) we now see that Crash With is also an informative feature for predicting injury label. 
+- Looking at the ADS side, reports involving a non-motorist or another passenger car were much more likely to result in an injury, while reports involving larger vehicles such as a bus or heavy truck resulted in a greater amount of no-injury labels.
+- For graphs on other features such as roadway type (informative feature) and weather (uninformative feature) take a look at results/lvl2-plots.
 
 ### 7.4 ADS injury rate over time
 
@@ -252,7 +270,38 @@ Code: `scripts/feature_experiments.py` · Results: `results/feature_experiments/
 
 ### 8.4 Time of day, seat belts and XGBoost
 
-*[Matthew]*
+To continue improving on our model, we went back to the original reports and added information about two more columns which encode for the time of day and whether or not all passengers had their seatbelt on (including if there were no passengers).
+
+| Feature set (no Crash With unless noted) | PR-AUC (95% range) |
+|---|---|
+| Time of day | 0.12 (0.10-0.16) |
+| Seat-belt status | 0.14 (0.11-0.17) |
+| Time of day + seat-belt status | 0.137 (0.14-0.24) |
+| Direction + movement + time + belt status | 0.29 (0.21-0.40) |
+| Direction + movement + Crash With + time + belt status | 0.32 (0.23-0.42)|
+
+- These two features were both important additions, as individually, they performed better than our initial model features (without Crash With), almost performed as well as Crash With only, and adding both with our best features so far (direction, movement, and crash with) created the best performing model so far at 0.32 (and 0.23 up from baseline).
+- We since we grouped time of day into rush hour times and down times, we expected to see an improvement in predicting injury label due to higher rates of crashes during rush hour than at night. 
+- We expected seatbelts to help our model perform better, since seatbelts are known to help prevent injuries during car crashes. Seatbelt status also encoded information about if anyone was in the car, and helps account for this feature here. 
+
+Code: `scripts/feature_experiments.py` · Results: `results/feature_experiments/feature_set_results.csv`
+
+**XGBoost**
+- We tried XGBoost before, but it did not perform outstandingly well even with the addition of scaled class weight (since we have less injury positive labels than negative).
+- We again ran XGBoost yielding the following results. 
+  - Note: these curves were run again on our final feature set, but the structure is similar to what it was using the features at this time
+
+![pr curves](docs/figures/pr_curves.png)
+
+- XGBoost did not perform much better than logistic regression, but does have a distinctly different PR curve.
+- Some internal tests showed that XGB had must better results on the training data vs the validation data:
+
+![train vs valid](docs/figures/training_vs_validation_pr_auc.png)
+
+- This suggests that XGB may be overfitting on the training data, and we tried changing some parameters such as reg_lambda and gamma, and testing more initialization options for learning rate, max_depth, and min_child_weight, but none helped the model perform better.
+- Still very limited by the size of our dataset, especially the number of injuries, even with the scaled weighting for XGBoost.
+
+Code: `scripts/train_models.py` · Results: `results/models/model_results.csv`
 
 ### 8.5 City and driver/operator type experiment
 
@@ -313,7 +362,32 @@ Code: `scripts/ensemble_injury_model.py` (models), `scripts/compare_model_ideas.
 
 ### 8.7 ADS vs. Level 2 classifier
 
-*[Matthew]*
+As a secondary goal, we wanted to build a model to distinguish between ADS and level 2 reports. This would allow us to further understand reporting biases between the two systems. Since these models are not dependent on injury label, we also added back in unknown injury label valued rows from the level 2 raw data (injury was not used as a feature). These additions took us from n = 600 to n = 4669 rows for level 2, to become more comparable with ADS where n = 2878.
+
+| Model | Validation Macro-F1 (with Crash With) | Validation Macro-F1 (without Crash With) |
+|---|---:|
+| Majority baseline | 0.3820 | 0.3820 |
+| Logistic Regression | 0.9253 |0.9191 |
+| Random Forest | **0.9339** | **0.9260** |
+| Extra Trees | 0.9200 | 0.9117 |
+
+- We tested logistic regression, random forest, and extra trees against a majority baseline, evaluating which model to use based on the Macro-F1 of the validation set. Random forest performed the best both with and without Crash With.
+- Data on the test set:
+
+| Model | Crash With | PR-AUC (95% range) | ROC-AUC | Macro-F1 |
+|---|---|---|---|---|
+| Random Forest | with | 0.992 (0.990–0.995) | 0.987 | 0.936 |
+| Random Forest | without | 0.991 (0.988–0.994) | 0.985 | 0.933 |
+
+- To ensure that we had relevant features we also looked at each feature's importance by shuffling them out individually:
+
+![feature importance](figures/lv2_ads_rf_feature_importance.png)
+
+- From the feature importance figure, the model is learning from the roadway type, the crash with partner, the type of pre-crash movement, and the pre-crash speed.
+- These results match with our initial data exploration in section 7.3, where we were able to see differences in label frequencies between ADS and level 2.
+- With a PR-AUC of 0.991, we can conclude that we were able to distinguish between ADS and level 2 crash reports.
+
+Code: `scripts/lv2_ads_classifier.py` · Results: `results/models/lv2_ads_model_results.csv`, `results/models/lv2_ads_validation_comparison.csv`, `lv2_ads_rf_feature_importance.csv`, `lv2_ads_test_classification_reports.csv`
 
 ---
 
@@ -336,7 +410,7 @@ Since only about 10% of crashes involve an injury, a cutoff of 0.5 doesn't make 
 The model is a useful risk ranking, not a precise predictor: at the 90% catch rate, about 1 in 5 flagged crashes actually had an injury. It also only describes reported crashes, so it doesn't say which vehicles or companies are safer.
 
 - **Primary goal met:** engineered features raised PR-AUC without Crash With from 0.11 to 0.20 (Section 8.3). The final ensemble reaches 0.27 without Crash With, +0.17 over the 0.09 baseline, and 0.35 with it (Section 8.6).
-- **Secondary goal:** *[Matthew]*
+- **Secondary goal met:** our original features resulted in a model with a PR-AUC of 0.991 in predicting the source of a report between ADS and level 2. This indicates that there are reporting biases between the two datasets, and confirms our decision to focus primarily on ADS.
 
 ## 10. Limitations
 
