@@ -44,7 +44,7 @@ level2:
 	$(PYTHON) scripts/lv2cleaning.py
 	$(PYTHON) scripts/lv2_ads_classifier.py
 
-# Run the complete workflow sequentially
+# Run the complete workflow with plots
 all:
 	$(MAKE) install
 	$(MAKE) train
@@ -54,11 +54,9 @@ all:
 	$(PYTHON) scripts/eda_time_trends.py
 	$(PYTHON) scripts/crash_with_comparisons.py
 	$(PYTHON) scripts/crash_with_injury.py
-	$(PYTHON) scripts/eda_time_trends.py
 	$(PYTHON) scripts/train_injury_models.py
 	$(PYTHON) scripts/feature_experiments.py
 	$(PYTHON) scripts/train_models.py
 	$(PYTHON) scripts/city_driver_experiments.py
 	$(PYTHON) scripts/compare_model_ideas.py
 	$(PYTHON) scripts/eda_injury_correlations.py
-
