@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 data_folder = Path(__file__).resolve().parent.parent / "data" / "processed"
 
 # Choose where to save the plots
-output_folder = Path(__file__).resolve().parent.parent / "data" / "plots"
+output_folder = Path(__file__).resolve().parent.parent / "results" / "lvl2-plots"
 
 # Load the processed datasets
 ads_model = pd.read_csv(data_folder / "ads_model.csv", low_memory=False)
@@ -68,8 +68,6 @@ plt.savefig(
     bbox_inches="tight"
 )
 
-plt.show()
-
 
 
 # Normalize counts to percentages
@@ -97,7 +95,6 @@ plt.savefig(
     bbox_inches="tight"
 )
 
-plt.show()
 
 # For reference
 print(combined_counts[["ADS", "Level 2", "ADS (%)", "Level 2 (%)"]])

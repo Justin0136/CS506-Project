@@ -3,10 +3,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 # Locate the processed data folder
-data_folder = Path(__file__).resolve().parent.parent.parent / "CS506-Project" / "data" / "processed"
+data_folder = Path(__file__).resolve().parent.parent / "data" / "processed"
 
 # Choose where to save the plots
-output_folder = Path(__file__).resolve().parent.parent.parent / "CS506-Project" / "data" / "plots"
+output_folder = Path(__file__).resolve().parent.parent / "results" / "lvl2-plots"
 
 # Load the processed datasets
 ads_model = pd.read_csv(data_folder / "ads_model.csv", low_memory=False)
@@ -146,7 +146,6 @@ fig_no_injury.savefig(
     bbox_inches="tight"
 )
 
-plt.show()
 
 # Make the 2 plots for normalized counts (percentages) for easier comparison
 # Normalize counts to percentages
@@ -240,5 +239,3 @@ fig_no_injury.savefig(
     dpi=300,
     bbox_inches="tight"
 )
-
-plt.show()
