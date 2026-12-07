@@ -78,16 +78,17 @@ This project uses these reports to study **what conditions are associated with i
 
 ## 5. Data Cleaning
 
-> **TODO (Justin, Matthew):** review and add details. Full notes: `docs/ads_cleaning.md`, `docs/Lv2Cleaning+Comparisons.md`.
+> **TODO (Matthew):** add Level 2 details. Full notes: `docs/Lv2Cleaning+Comparisons.md`.
 
 **ADS crashes** (`scripts/clean_ads.py` → `data/processed/ads_model.csv`):
 - Kept reports where the engaged system was ADS, and the latest version of each Report ID.
 - Collapsed reports of the same crash using NHTSA's Same Incident ID, preferring reports with known injury and more complete fields. One crash with contradictory injury labels was removed.
-- Mapped the archive and current schemas to common weather, road-surface and injury columns.
+- Mapped the archive and current schemas to common weather, road-surface and injury columns. The two files word some answers differently, for example the current file splits injury severity by whether the person went to the hospital, so I mapped both to the same values.
+- **Injury label:** I turned injury severity into a yes/no label: 1 for minor, moderate, serious or fatal, and 0 for no injury or property damage only. I dropped reports with unknown severity, since there's no way to know which label they belong to.
 - Excluded post-crash fields (airbag deployment, towing) and the narrative text from the model inputs, since they encode the outcome.
-- Result: 2,878 crashes, 281 with an injury (9.8%).
+- Result: 2,878 crashes, 281 with an injury (9.8%). Full notes: `docs/ads_cleaning.md`.
 
-**Train / validate / test split** (`scripts/prepare_ads_model.py`): train on 2021-2024 (1,017 crashes, 101 injuries), validate on 2025 (1,011 crashes, 101 injuries), test on 2026 Jan-Aug (850 crashes, 79 injuries). No crash appears in more than one split.
+**Train / validate / test split** (`scripts/prepare_ads_model.py`): train on 2021-2024 (1,017 crashes, 101 injuries), validate on 2025 (1,011 crashes, 101 injuries), test on 2026 Jan-Aug (850 crashes, 79 injuries). No crash appears in more than one split, and the injury rate is about 10% in each. I split by year instead of randomly so the models are always tested on crashes that happened after the ones they learned from. This is closer to how the model would actually be used, which is predicting future crashes. The same script also joins extra columns from the raw files by Report ID and builds the engineered features in Section 6. Full notes: `docs/model_input_prep.md`.
 
 **Level 2 crashes:** *[Matthew]*
 
@@ -101,11 +102,14 @@ All features come from columns in the SGO reports. SV = subject vehicle (the aut
 | SV pre-crash movement, speed, speed group, stopped flag | `SV Pre-Crash Movement`, `SV Precrash Speed (MPH)` | Most ADS crashes happen at 0 mph |
 | **Direction of impact** | `SV Contact Area - …`, `CP Contact Area - …` | Front, rear and side flags for each vehicle, plus head-on (both fronts hit), side impact and rear-ended while stopped |
 | **Other vehicle's movement** | `CP Pre-Crash Movement` | What the crash partner was doing just before the crash (going straight, backing, parked, …) |
-| Occupancy | Passengers-belted field | *[Justin]* |
+| **Occupancy** | `SV Were All Passengers Belted?` (archive), `Were All Passengers Belted?` (current) | 1 if anyone was inside the ADS vehicle, 0 if the report says there were no passengers. Both files have a "no passengers" answer, just worded differently |
 | Time of day, seat-belt status | `Incident Time (24:00)`, passengers-belted field | *[Matthew]* |
 
 - **Dropped:** weather, wet surface, model year and vehicle age showed little or no link to injury and did not improve predictions.
-- *[TODO (Justin, Matthew): confirm the final feature list in `scripts/model_features.py`]*
+- **Final feature list** (`scripts/model_features.py`, used by all injury models):
+  - *Categorical:* grouped Crash With, SV pre-crash movement, other vehicle's movement, speed group
+  - *Numeric:* occupancy, stopped flag, front/rear/side hit for each vehicle, head-on, side impact, rear-ended while stopped
+- I fill missing categories with "Unknown" and group categories with fewer than 10 crashes, so the model can't build rules around just a handful of crashes. The encoding is fitted inside each model's pipeline, so it only ever learns from training data. I left incident year out as a feature, since every 2026 crash would have a year the model never saw during training.
 
 ---
 
@@ -242,7 +246,42 @@ The best configuration **without Crash With** by 2025 AP was City with XGBoost. 
 
 ### 8.5 Occupancy and the ensemble model
 
-*[Justin]*
+Building on Section 8.3, I added occupancy, removed the features that didn't help, and combined three models into an ensemble.
+
+I made every choice (features, models, settings and the cutoff) using only the validation years, never the 2026 test set. I did this because if I tried a bunch of ideas and kept whatever scored best on 2026, the score would look better than the model really is. I also didn't want my choices to depend on just one year, since 2025 only has 101 injury crashes. So I checked every option on two years: training on 2021-2023 and checking on 2024, and training on 2021-2024 and checking on 2025. Once everything was chosen, I retrained the final models on 2021-2025 and scored them on 2026 one time.
+
+**Occupancy.** I found that the passengers-belted field also tells us whether anyone was inside the ADS vehicle. In 2021-2025, crashes with no one inside had a 3% injury rate, compared to 15% when the vehicle was occupied, and about 40% of crashes had no one inside. It matters most in car crashes: when the ADS vehicle hit a car, the injury rate was 2.5% if it was empty and 15.5% if someone was inside. This makes sense, because if nobody is in the robotaxi, the only people who can get hurt are in the other vehicle. Crashes with pedestrians or cyclists are high either way (38-49%), since the person outside is the one at risk.
+
+**What is linked to injury.** Before adding features, I wanted to know which ones are actually linked to injury, so I ran a chi-square test on 2021-2025 for each one. The strongest links were grouped Crash With, occupancy and the other vehicle's movement. Rain and wet surface had no significant link (p = 0.48 and 0.83). Most of our crashes happen in California, Arizona and Texas, where the weather is pretty stable, so each weather column has the same value in about 95% of crashes and can't tell crashes apart. That's why I dropped weather.
+
+**Ensemble.** I used logistic regression, random forest and gradient boosting (scikit-learn's histogram-based version), each with class weighting, since only about 10% of crashes have an injury. The ensemble averages each model's ranking of the crashes. I averaged rankings instead of probabilities because the three models put their probabilities on different scales, and this way each model counts equally.
+
+| Model (2026 test set) | Crash With | PR-AUC (95% range) | ROC-AUC |
+|---|---|---|---|
+| Baseline | either | 0.09 | 0.50 |
+| Logistic regression | with | 0.27 (0.20-0.35) | 0.81 |
+| Random forest | with | 0.37 (0.28-0.48) | 0.85 |
+| Gradient boosting | with | 0.33 (0.25-0.42) | 0.84 |
+| **Ensemble (average of 3)** | with | **0.35 (0.26-0.46)** | 0.84 |
+| Logistic regression | without | 0.21 (0.16-0.28) | 0.77 |
+| Random forest | without | 0.27 (0.20-0.37) | 0.81 |
+| Gradient boosting | without | 0.24 (0.18-0.32) | 0.79 |
+| **Ensemble (average of 3)** | without | **0.27 (0.20-0.36)** | 0.80 |
+
+![Precision-recall curves](docs/figures/ensemble_pr_curves.png)
+
+- **PR-AUC roughly doubled** compared to the first models in Section 8.2: 0.18 to 0.35 with Crash With, and 0.11 to 0.27 without it. The new ranges don't overlap with the old ones, so this isn't just noise from the small test set.
+- **Why the ensemble and not random forest?** Random forest actually scored highest on 2026 (0.37), but it wasn't the best on either validation year. If I switched to it, I'd be picking the model based on the test score, which is exactly what I was trying to avoid. The ensemble was close to the best single model every year, so it's the safer choice.
+- **Feature importance.** I shuffled one feature at a time and measured how much PR-AUC dropped, using gradient boosting trained on 2021-2024 and measured on 2025. The model relies most on whether the other vehicle's front was hit (meaning it drove into the ADS vehicle), grouped Crash With, and occupancy.
+
+**Other ideas I tried.** I compared each one against the ensemble on both validation years. Before running anything, I set a rule: I would only use an idea if it beat the ensemble on both years. None of them did by a meaningful margin:
+- **Stacking.** Instead of averaging, stacking trains another model on top to learn how to combine them. A random forest on top of logistic and linear regression actually did worse. Logistic and linear regression rank crashes almost the same way, so the random forest was basically combining the same opinion twice, and it overfit with so few injury crashes.
+- **Weighting recent years.** I expected this to help, since Waymo went from under half of crashes in 2021-2023 to 83-88% from 2024 on. But it made things slightly worse, which tells me the older crashes still teach the model something useful.
+- **Monotonic constraints and separate models for empty and occupied vehicles.** Neither improved on both validation years.
+- **Time of day and seat-belt status** (Matthew's features). Time of day looked great on 2026 but was worse on both validation years, so I think it just got lucky on the test set. Seat-belt status carries the same signal as occupancy (belted 15% vs. not belted 12%), so it doesn't add anything new.
+- **Narrative text.** The narratives often describe the injuries, so using the raw text would basically give the model the answer. I only kept the text from before the crash and removed any sentence with outcome words (injury, police, towed, airbag, …). Even then, it mostly learned company names instead of crash conditions, so I didn't use it.
+
+Code: `scripts/ensemble_injury_model.py` (models), `scripts/compare_model_ideas.py` (other ideas), `scripts/eda_injury_correlations.py` (chi-square tests) · Results: `results/models/ensemble_model_results.csv`, `results/models/model_idea_comparison.csv`, `results/injury_rates/injury_correlations.csv` · Details: `docs/ensemble_model.md`
 
 ### 8.6 ADS vs. Level 2 classifier
 
@@ -252,9 +291,23 @@ The best configuration **without Crash With** by 2025 AP was City with XGBoost. 
 
 ## 9. Results
 
-*[Justin, Matthew: final model results and confusion matrix]*
+**Final injury model:** the ensemble from Section 8.5 (average of logistic regression, random forest and gradient boosting), scored once on the 2026 test set (850 crashes, 79 injuries).
 
-- **Primary goal met:** engineered features raised PR-AUC without Crash With from 0.11 to 0.20 (Section 8.3). *[Final model numbers]*
+| | With Crash With | Without Crash With |
+|---|---|---|
+| PR-AUC (95% range) | 0.35 (0.26-0.46) | 0.27 (0.20-0.36) |
+| ROC-AUC | 0.84 | 0.80 |
+| Injuries caught (recall) | 71 of 79 (90%) | 69 of 79 (87%) |
+| Crashes flagged | 37% | 43% |
+| Precision | 22% | 19% |
+
+![Confusion matrix](docs/figures/ensemble_confusion_matrix.png)
+
+Since only about 10% of crashes involve an injury, a cutoff of 0.5 doesn't make sense, and missing an injury crash is worse than flagging one that turns out fine. So I picked the cutoff on 2025 that catches about 75% of injuries, then used that same cutoff on 2026. To catch about 90% of injuries, the first models' features had to flag 71% of all crashes, which isn't very useful. The final model catches the same share while flagging only 37%.
+
+The model is a useful risk ranking, not a precise predictor: at the 90% catch rate, about 1 in 5 flagged crashes actually had an injury. It also only describes reported crashes, so it doesn't say which vehicles or companies are safer.
+
+- **Primary goal met:** engineered features raised PR-AUC without Crash With from 0.11 to 0.20 (Section 8.3). The final ensemble reaches 0.27 without Crash With, +0.17 over the 0.09 baseline, and 0.35 with it (Section 8.5).
 - **Secondary goal:** *[Matthew]*
 
 ## 10. Limitations
