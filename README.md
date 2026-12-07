@@ -9,17 +9,37 @@
 
 ## 1. How to Build and Run
 
-> **TODO (Matthew):** Makefile commands, supported environment, and how to run the tests.
-
+Makefile:
 ```
-make install   # install dependencies from requirements.txt
-make data      # get the raw NHTSA SGO files
-make all       # clean the data, build features, train models, make all charts
-make test      # run the tests
+make install     - Install Python dependencies
+make clean-data  - Clean and combine raw ADS datasets (current + archive)
+make prepare     - Create train/validation/test splits
+make build       - Run cleaning and data preparation
+make train       - Build data and train the main models
+make test        - Run automated tests (using pytest)
+make all         - Run the complete project workflow
 ```
+- To reproduce our data cleaning and modeling workflow, download the full datasets in data/raw, then make install and make train, or make all.
 
-- **Supported environment:** *[e.g. Python 3.10+ on macOS and Linux - to confirm]*
-- **Tests:** *[what the tests check, and the GitHub Actions workflow that runs them on every push]*
+- **Supported environment:** The GitHub Actions continuous integration environment uses Python 3.12 on a GitHub-hosted Ubuntu runner, using the dependencies listed in requirements.txt.
+- **Tests:**
+  - Our tests verify that our data preparation and feature engineering operations produce the expected results.
+  - Three tests related to data preprocessing used for our model 
+    - Tests our preprocessor's functioning on incomplete information
+    - Our tests with or without the Crash With group are correctly including or excluding the feature
+    - Only legitimate features are included to predict injury (Ex: Injury column should not be in our input features)
+  - The other five test for the following when cleaning data, and use a small synthetic dataset:
+    - Using the latest report
+    - Occupancy logic
+    - Impact location logic
+    - Speed and CrashWith bins
+    - Temporal split
+- **GitHub Actions**
+  - GitHub Actions automatically runs the test suite whenever code is pushed or a pull request is opened. Tests can also be started manually through the GitHub Actions tab.
+  - The workflow installs dependencies from requirements.txt and executes make test.
+  - To view automated test results and execution logs, navigate to the Actions tab in this GitHub repository.
+  - The CI workflow validates the automated tests; it does not automatically run the full data preparation and model-training pipeline.
+
 
 ### Repository structure
 
