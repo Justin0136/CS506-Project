@@ -76,7 +76,7 @@ This project uses these reports to study **what conditions are associated with i
 | Goal | Measure | Outcome |
 |---|---|---|
 | **Primary:** predict whether a reported ADS crash resulted in an injury, using only conditions known before or at the moment of the crash | PR-AUC at least **0.10 above the baseline**, in the version **without** the crash-partner feature (Crash With) | **Met.** See Sections 8 and 9 |
-| **Secondary:** determine whether crash conditions differ between ADS and Level 2 vehicles | A classifier predicting ADS vs. Level 2 from crash conditions, well above chance | *[Matthew - see Section 8.7]* |
+| **Secondary:** determine whether crash conditions differ between ADS and Level 2 vehicles | A classifier predicting ADS vs. Level 2 from crash conditions, well above chance | **Met.** see Section 8.7 |
 
 - **ADS crashes only for the injury model.** A Level 2 crash is only reportable if it involves a vulnerable road user, a fatality, an airbag deployment or a hospital transport, so its injury label is largely set by the reporting rules. About 78-88% of Level 2 reports also list injury severity as "Unknown," compared with under 4% of ADS reports.
 - **Target:** 1 if the highest alleged injury severity is minor, moderate, serious or fatal; 0 if no injury or property damage only. Reports with unknown severity are excluded. About 10% of ADS crashes are injuries.
@@ -116,7 +116,7 @@ This project uses these reports to study **what conditions are associated with i
 **Level 2 crashes:** 
 - Level 2 cleans similarly to ADS, with deduplication, collapsed weather data, and yes/no injury labels. See ADS crashes section for information.
 - Additional level 2 cleaning:
-  - Level 2 double counting " " labeled injury IDs
+  - Some strangely labeled injury IDs were double counted (such as " ")
   - Checking to make sure level 2 values are valid
 
 ## 6. Feature Extraction
@@ -130,7 +130,7 @@ All features come from columns in the SGO reports. SV = subject vehicle (the aut
 | **Direction of impact** | `SV Contact Area - …`, `CP Contact Area - …` | Front, rear and side flags for each vehicle, plus head-on (both fronts hit), side impact and rear-ended while stopped |
 | **Other vehicle's movement** | `CP Pre-Crash Movement` | What the crash partner was doing just before the crash (going straight, backing, parked, …) |
 | **Occupancy** | `SV Were All Passengers Belted?` (archive), `Were All Passengers Belted?` (current) | 1 if anyone was inside the ADS vehicle, 0 if the report says there were no passengers. Both files have a "no passengers" answer, just worded differently |
-| Time of day, seat-belt status | `Incident Time (24:00)`, passengers-belted field | Time of day binned into morning rush(7am-9:59am), midday (10am-2:59pm), evening rush (3pm-7:59pm), and night (8pm-6:59am); Categorized seatbelt status as all seatbelts on, 1 or more seatbelts off, or no passengers |
+| Time of day, seat-belt status | `Incident Time (24:00)`, passengers-belted field | Time of day binned into morning rush(7am-9:59am), midday (10am-3:59pm), evening rush (4pm-7:59pm), and night (8pm-6:59am); Categorized seatbelt status as all seatbelts on, 1 or more seatbelts off, or no passengers |
 
 - **Dropped:** weather, wet surface, model year and vehicle age showed little or no link to injury and did not improve predictions.
 - **Final feature list** (`scripts/model_features.py`, used by all injury models):
@@ -276,13 +276,14 @@ To continue improving on our model, we went back to the original reports and add
 |---|---|
 | Time of day | 0.12 (0.10-0.16) |
 | Seat-belt status | 0.14 (0.11-0.17) |
-| Time of day + seat-belt status | 0.137 (0.14-0.24) |
+| Time of day + seat-belt status | 0.18 (0.14-0.24) |
 | Direction + movement + time + belt status | 0.29 (0.21-0.40) |
 | Direction + movement + Crash With + time + belt status | 0.32 (0.23-0.42)|
 
 - These two features were both important additions, as individually, they performed better than our initial model features (without Crash With), almost performed as well as Crash With only, and adding both with our best features so far (direction, movement, and crash with) created the best performing model so far at 0.32 (and 0.23 up from baseline).
 - We since we grouped time of day into rush hour times and down times, we expected to see an improvement in predicting injury label due to higher rates of crashes during rush hour than at night. 
 - We expected seatbelts to help our model perform better, since seatbelts are known to help prevent injuries during car crashes. Seatbelt status also encoded information about if anyone was in the car, and helps account for this feature here. 
+- These predictions were done on our initial LR, RF, and XGB models. See more information in section 8.6.
 
 Code: `scripts/feature_experiments.py` · Results: `results/feature_experiments/feature_set_results.csv`
 
@@ -381,7 +382,7 @@ As a secondary goal, we wanted to build a model to distinguish between ADS and l
 
 - To ensure that we had relevant features we also looked at each feature's importance by shuffling them out individually:
 
-![feature importance](figures/lv2_ads_rf_feature_importance.png)
+![feature importance](docs/figures/lv2_ads_rf_feature_importance.png)
 
 - From the feature importance figure, the model is learning from the roadway type, the crash with partner, the type of pre-crash movement, and the pre-crash speed.
 - These results match with our initial data exploration in section 7.3, where we were able to see differences in label frequencies between ADS and level 2.
