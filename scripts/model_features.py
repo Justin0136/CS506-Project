@@ -27,19 +27,28 @@ numerical_features = [
 
 # fit inside each model pipeline so it only learns from training data
 # with_crash_partner=False leaves out Crash With group
-def build_preprocessor(with_crash_partner=True):
-    categorical = categorical_features
+def build_preprocessor(with_crash_partner=True, *, categorical=None, numerical=None):
+    uses_default_features = categorical is None and numerical is None
+    categorical = categorical_features if categorical is None else list(categorical)
+    numerical = numerical_features if numerical is None else list(numerical)
     if not with_crash_partner:
-        categorical = [col for col in categorical_features if col != "Crash With group"]
+        categorical = [col for col in categorical if col not in {"Crash With", "Crash With group"}]
 
+    # The historical injury experiments used sparse one-hot encoding for custom feature lists.
     categorical_steps = Pipeline([
         ("fill", SimpleImputer(strategy="constant", fill_value="Unknown")),
-        ("encode", OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=10, sparse_output=False))
+        ("encode", OneHotEncoder(
+            handle_unknown="infrequent_if_exist",
+            min_frequency=10,
+            sparse_output=not uses_default_features,
+        )),
     ])
 
     numerical_steps = SimpleImputer(strategy="median", add_indicator=True)
 
-    return ColumnTransformer([
-        ("categorical", categorical_steps, categorical),
-        ("numeric", numerical_steps, numerical_features)
-    ])
+    parts = []
+    if categorical:
+        parts.append(("categorical", categorical_steps, categorical))
+    if numerical:
+        parts.append(("numeric", numerical_steps, numerical))
+    return ColumnTransformer(parts)
