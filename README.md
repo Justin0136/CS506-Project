@@ -3,7 +3,8 @@
 
 **Team:** Emily Xu (emilyxu@bu.edu), Justin Shi (shij@bu.edu), Yangkai Zhou (kkzhou27@bu.edu), Matthew Chen (mdc260@bu.edu)  
 **Course:** CS 506, Fall 2026  
-**Presentation video:** *[YouTube link]*
+**Presentation video:** *[YouTube link]*  
+**Interactive results site:** https://logan-yk.github.io/cs506-crash-visualization/
 
 ---
 
@@ -201,7 +202,14 @@ Among **2,928 distinct reported ADS crashes**, **2,878** had a known, consistent
 
 ### 7.5 Interactive visualization
 
-*[Logan]*
+**Site:** https://logan-yk.github.io/cs506-crash-visualization/
+
+The interactive site lets readers explore the project results in the browser ("crash partner" on the site means Crash With):
+- **Final results:** the final ensemble and each model's 2026 PR-AUC, with and without Crash With.
+- **Feature catalog:** the inputs and scores for every feature set tested.
+- **Thresholds:** move the cutoff to see how many injuries are caught and how many crashes are flagged.
+- **Crash data:** injury rates by crash partner, roadway type, speed, weather, occupancy, year and operator.
+- **ADS vs. Level 2:** the report-source classifier results.
 
 ---
 
@@ -417,6 +425,20 @@ The model is a useful risk ranking, not a precise predictor: at the 90% catch ra
 - **Primary goal met:** engineered features raised PR-AUC without Crash With from 0.11 to 0.20 (Section 8.3). The final ensemble reaches 0.27 without Crash With, +0.17 over the 0.09 baseline, and 0.35 with it (Section 8.6).
 - **Secondary goal met:** our original features resulted in a model with a PR-AUC of 0.991 in predicting the source of a report between ADS and level 2. This indicates that there are reporting biases between the two datasets, and confirms our decision to focus primarily on ADS.
 
+### Key findings
+
+- **How a crash happens matters more than what is hit.** Adding the direction of impact and the other vehicle's movement raised PR-AUC to 0.20, higher than Crash With on its own (0.15, Section 8.3). The most important feature in the final model was whether the other vehicle's front was hit, meaning it drove into the ADS vehicle. Head-on crashes also stood out, with a 17% injury rate compared with about 9% for all other crashes.
+- **Crashes with an empty vehicle rarely involve an injury.** About 40% of crashes happened with no one inside the ADS vehicle, and only 3% of those involved an injury, compared with 15% when the vehicle was occupied. The gap is largest in car-vs-car crashes (2.5% vs. 15.5%), which make up most of the data and are exactly where Crash With cannot separate crashes. This is expected: with no passengers, only the people in the other vehicle can be hurt.
+- **Vulnerable road users face the highest risk.** 41% of crashes with cyclists and 26% of crashes with motorcycles involved an injury, while crashes with buses and heavy trucks rarely did (1-3%, Section 7.1). In our chi-square tests, no other feature had as strong a link to injury.
+- **The model doesn't rely mainly on the crash-partner feature.** A natural concern was that the model would simply learn a reporting rule, since hitting a pedestrian or cyclist is itself a reason a crash is reported. Without Crash With, however, PR-AUC fell only from 0.35 to 0.27, ROC-AUC dropped only from 0.84 to 0.80, and recall stayed at 87%, so most of what the model learned comes from how the crash unfolded.
+- **New information mattered more than model complexity.** Our first logistic regression, random forest and XGBoost models all scored between 0.16 and 0.18 (Section 8.2), so changing the model type did not help. PR-AUC doubled only after we added new features, and none of the later methods we tried (stacking, weighting recent years, narrative text) outperformed a simple average of three models. With about 200 injury crashes to learn from, this is consistent with what we would expect.
+- **The improvement is consistent across years.** Every modeling decision was checked on both 2024 and 2025 before the model was scored on 2026, and the model improved in both years. On 2026, the version without Crash With scored 0.20-0.36 (95% range), entirely above the first models' 0.09-0.15.
+- **Driving conditions have little effect on injury risk.** More than half of crashes happen while the ADS vehicle is stopped, and about 95% happen without rain or a wet road, so speed, weather and vehicle age shift injury rates by only a few points (Sections 7.1 and 8.6). In these crashes, who is involved and how they collide matter far more than the surrounding conditions.
+- **Injury rates have remained stable as fleets have grown.** Although the number of reported crashes increased, the share involving an injury stayed between 8.8% and 10.0% from 2024 to 2026 (13.2% in 2022), and the two most common vehicle model years had nearly identical rates (8.4% and 9.1%). Waymo's reported crashes involved an injury less often than those of other operators (8.9% vs. 13.0%), although without mileage data this is not a safety ranking (Section 7.4).
+- **ADS and Level 2 crashes occur under different conditions.** Our classifier distinguished the two almost perfectly (PR-AUC 0.99), mainly using road type, crash partner, pre-crash movement and speed (Section 8.7). This supports our decision to keep Level 2 crashes out of the injury model.
+
+**Overall:** we can identify which reported ADS crashes are likely to involve an injury, and explain why. How the crash happened and whether anyone was on board matter much more than weather, speed or vehicle age, and a model built on these conditions catches 90% of injury crashes while flagging just over a third of all crashes.
+
 ## 10. Limitations
 
 - **No exposure data.** Crash counts can't be turned into crash rates, so no conclusions are drawn about which system or company is safest.
@@ -425,6 +447,16 @@ The model is a useful risk ranking, not a precise predictor: at the 90% catch ra
 - **When features are known.** Contact areas are filled in after the crash, but they describe how the crash happened, not what happened to the people. Number of impact points partly measures crash severity, so it is borderline.
 - **Self-reported data.** Injury severity is *alleged* by the reporting company and may be incomplete or later revised. Some fields are redacted as confidential business information.
 - **Narrow scope.** Findings apply to reported ADS crashes, which are mostly robotaxis on city streets, and don't generalize to Level 2 driver assistance.
+- **Association, not cause.** Every finding is a pattern among reported crashes. For example, crashes where the other vehicle's front was hit have more injuries, but the model can't say that this *causes* injuries, and it can't say what would have prevented them.
+- **Not a pre-crash warning system.** Contact areas and occupancy come from the crash report, so the model can only score a crash after it has been reported. It explains which reported crashes tend to involve injuries; it can't predict injuries before a crash happens.
+- **Occupancy is not about driving safety.** An empty robotaxi has fewer people who can be hurt, so occupancy works partly for that simple reason. It says nothing about how safely the vehicle drove.
+- **Who was hurt and how badly.** The injury label counts people in either vehicle, so we can't tell whether the passenger, the other driver or a pedestrian was hurt. Minor and fatal injuries share the same label, so the model doesn't predict severity.
+- **Many false alarms.** The final model works as a risk ranking, not a precise predictor. Of the 850 crashes in 2026, it flagged 316 and caught 71 of the 79 injuries (90%), but the other 245 flagged crashes had no injury. That is still a large improvement over our first features, which had to flag about 600 crashes to catch the same share.
+- **One company dominates the data.** Waymo is 83-88% of ADS crashes from 2024 on, and most crashes are in California, Arizona and Texas. The model may not carry over to other operators, to new cities, or to places with snow and heavy rain. Weather showed no link to injury here, but that may only be because there was so little bad weather in the data.
+- **The 2026 test set was looked at more than once.** The final model was chosen using only 2024 and 2025, but several team experiments (Sections 8.3-8.5) also compared feature sets on 2026. The 2026 scores of those experiments may be slightly optimistic, which is why the final choice did not use them.
+- **ADS vs. Level 2 classifier.** It uses a random split rather than a split by year, and Level 2 reports have far more "Unknown" values than ADS reports. Its high accuracy shows the two groups of *reports* look different, partly because of how each is filled in, not only because the vehicles crash in different conditions.
+
+**What this project cannot tell us:** whether ADS vehicles are safer than human drivers or Level 2 systems, which company is safest, whether newer technology is safer, what causes injuries, or how to predict injuries before a crash.
 
 ---
 
