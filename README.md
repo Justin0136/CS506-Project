@@ -432,6 +432,16 @@ The model is a useful risk ranking, not a precise predictor: at the 90% catch ra
 - **When features are known.** Contact areas are filled in after the crash, but they describe how the crash happened, not what happened to the people. Number of impact points partly measures crash severity, so it is borderline.
 - **Self-reported data.** Injury severity is *alleged* by the reporting company and may be incomplete or later revised. Some fields are redacted as confidential business information.
 - **Narrow scope.** Findings apply to reported ADS crashes, which are mostly robotaxis on city streets, and don't generalize to Level 2 driver assistance.
+- **Association, not cause.** Every finding is a pattern among reported crashes. For example, crashes where the other vehicle's front was hit have more injuries, but the model can't say that this *causes* injuries, and it can't say what would have prevented them.
+- **Not a pre-crash warning system.** Contact areas and occupancy come from the crash report, so the model can only score a crash after it has been reported. It explains which reported crashes tend to involve injuries; it can't predict injuries before a crash happens.
+- **Occupancy is not about driving safety.** An empty robotaxi has fewer people who can be hurt, so occupancy works partly for that simple reason. It says nothing about how safely the vehicle drove.
+- **Who was hurt and how badly.** The injury label counts people in either vehicle, so we can't tell whether the passenger, the other driver or a pedestrian was hurt. Minor and fatal injuries share the same label, so the model doesn't predict severity.
+- **Many false alarms.** The final model works as a risk ranking, not a precise predictor. Of the 850 crashes in 2026, it flagged 316 and caught 71 of the 79 injuries (90%), but the other 245 flagged crashes had no injury. That is still a large improvement over our first features, which had to flag about 600 crashes to catch the same share.
+- **One company dominates the data.** Waymo is 83-88% of ADS crashes from 2024 on, and most crashes are in California, Arizona and Texas. The model may not carry over to other operators, to new cities, or to places with snow and heavy rain. Weather showed no link to injury here, but that may only be because there was so little bad weather in the data.
+- **The 2026 test set was looked at more than once.** The final model was chosen using only 2024 and 2025, but several team experiments (Sections 8.3-8.5) also compared feature sets on 2026. The 2026 scores of those experiments may be slightly optimistic, which is why the final choice did not use them.
+- **ADS vs. Level 2 classifier.** It uses a random split rather than a split by year, and Level 2 reports have far more "Unknown" values than ADS reports. Its high accuracy shows the two groups of *reports* look different, partly because of how each is filled in, not only because the vehicles crash in different conditions.
+
+**What this project cannot tell us:** whether ADS vehicles are safer than human drivers or Level 2 systems, which company is safest, whether newer technology is safer, what causes injuries, or how to predict injuries before a crash.
 
 ---
 
