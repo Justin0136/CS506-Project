@@ -11,6 +11,7 @@
 
 Makefile:
 ```
+make help        - View available commands
 make install     - Install Python dependencies
 make clean-data  - Clean and combine raw ADS datasets (current + archive)
 make prepare     - Create train/validation/test splits

@@ -14,6 +14,7 @@ help:
 	@echo "make build       - Run cleaning and data preparation"
 	@echo "make train       - Build data and train the main models"
 	@echo "make test        - Run automated tests"
+	@echo "make level2      - Run level 2 workflow"
 	@echo "make all         - Run the complete project workflow"
 
 # Install project dependencies
