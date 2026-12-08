@@ -18,7 +18,7 @@ make prepare     - Create train/validation/test splits
 make build       - Run cleaning and data preparation
 make train       - Build data and train the main models
 make test        - Run automated tests (using pytest)
-make level2      - Build and train the level 2 vs ADS model
+make level2      - Run level 2 workflow (cleaning and modeling)
 make all         - Run the complete project workflow (including scripts used to generate graphs in the readme)
 ```
 - To reproduce our data cleaning and modeling workflow, download the full datasets in data/raw, then make install and make train, or make all.
