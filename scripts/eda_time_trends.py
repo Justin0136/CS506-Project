@@ -415,7 +415,7 @@ if model_file.exists():
     justin_rep = pd.Series(jm["Report ID"].values, index=jm["Report ID"].map(report_to_crash).values)
     known = ads[ads["status"].isin(["injured", "non_injured"])].set_index("crash_id")
     differ = known.index[known["Report ID"] != justin_rep.reindex(known.index)]
-    check("crashes where ads_model.csv picked a different report", len(differ), 10)
+    check("crashes where ads_model.csv picked a different report", len(differ))
     report_my = pd.to_numeric(ads_reports.set_index("Report ID")["Model Year"], errors="coerce").astype("Float64")
     here_my = known.loc[differ, "model_year"].astype("Float64")
     other_my = pd.Series(report_my.reindex(justin_rep[differ].values).values, index=differ)

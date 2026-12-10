@@ -1,5 +1,4 @@
 import argparse
-from math.integer import perm
 from pathlib import Path
 
 import matplotlib
