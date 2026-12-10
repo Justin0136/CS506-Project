@@ -7,6 +7,7 @@ data_folder = Path(__file__).resolve().parent.parent / "data" / "processed"
 
 # Choose where to save the plots
 output_folder = Path(__file__).resolve().parent.parent / "results" / "lvl2-plots"
+output_folder.mkdir(parents=True, exist_ok=True)
 
 # Load the processed datasets
 ads_model = pd.read_csv(data_folder / "ads_model.csv", low_memory=False)

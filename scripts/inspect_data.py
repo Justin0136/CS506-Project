@@ -6,8 +6,8 @@ proj_root = Path(__file__).resolve().parent.parent
 data_folder = proj_root / "data" / "raw"
 
 # load ADS datasets
-ads_archive = pd.read_csv(data_folder / "ads_archive.csv", low_memory=False)
-ads_current = pd.read_csv(data_folder / "ads_current.csv", low_memory=False)
+ads_archive = pd.read_csv(data_folder / "ADS_archive.csv", low_memory=False)
+ads_current = pd.read_csv(data_folder / "ADS_current.csv", low_memory=False)
 
 # check dimensions
 ###print("ADS Archive Dimensions:", ads_archive.shape)

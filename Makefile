@@ -3,7 +3,7 @@
 PYTHON ?= python
 PIP ?= $(PYTHON) -m pip
 
-.PHONY: help install clean-data prepare build train test all
+.PHONY: help install clean-data prepare build train test level2 all
 
 # Display available commands
 help:
@@ -40,8 +40,11 @@ train: build
 test:
 	$(PYTHON) -m pytest tests/ -v
 
-# run level 2 workflow
-level2: 
+# The Level 2 classifier also reads the cleaned ADS data.
+data/processed/ads_model.csv: scripts/clean_ads.py data/raw/ADS_archive.csv data/raw/ADS_current.csv
+	$(MAKE) clean-data
+
+level2: data/processed/ads_model.csv
 	$(PYTHON) scripts/lv2cleaning.py
 	$(PYTHON) scripts/lv2_ads_classifier.py
 

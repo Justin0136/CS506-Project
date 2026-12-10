@@ -22,21 +22,14 @@ make test        - Run automated tests (using pytest)
 make level2      - Run level 2 workflow (cleaning and modeling)
 make all         - Run the complete project workflow (including scripts used to generate graphs in the readme)
 ```
-- To reproduce our data cleaning and modeling workflow, download the full datasets in data/raw, then make install and make train, or make all.
+- From the repository root, run `make all` with GNU Make and Python 3.12. The four source CSVs are bundled in `data/raw/`. For just the ADS ensemble workflow, run `make install` and `make train`.
+- The archived comparison charts in Section 7.3 were made with the earlier 600-row Level 2 dataset. The current workflow regenerates the overall crash-partner charts using 4,669 Level 2 reports. Plots grouped by injury outcome use reports with a known label.
 
-- **Supported environment:** The GitHub Actions continuous integration environment uses Python 3.12 on a GitHub-hosted Ubuntu runner, using the dependencies listed in requirements.txt.
-- **Tests:**
-  - Our tests verify that our data preparation and feature engineering operations produce the expected results.
-  - Three tests related to data preprocessing used for our model 
-    - Tests our preprocessor's functioning on incomplete information
-    - Our tests with or without the Crash With group are correctly including or excluding the feature
-    - Only legitimate features are included to predict injury (Ex: Injury column should not be in our input features)
-  - The other five test for the following when cleaning data, and use a small synthetic dataset:
-    - Using the latest report
-    - Occupancy logic
-    - Impact location logic
-    - Speed and CrashWith bins
-    - Temporal split
+- **Supported environment:** The GitHub Actions continuous integration environment uses Python 3.12 on a GitHub-hosted Ubuntu runner, using the dependencies listed in requirements.txt. For historical experiment scores, use the Python and package versions in that experiment's `run_info.json` where available.
+- **Tests:** Run `make test` from the repository root after `make install`. To run one test file, use `python -m pytest tests/test_injury_models.py -v`.
+  - `tests/test_model_features.py` checks preprocessing with missing data and unseen categories, the Crash With ablation, and exclusion of labels and identifiers from model inputs.
+  - `tests/test_prepare_ads_model_integration.py` checks the latest report version, occupancy and impact features, speed and crash-partner bins, and temporal splits using synthetic data.
+  - `tests/test_injury_models.py` checks the feature configurations and raw-report joins used in the injury experiments, cutoff behavior for tied scores, and counts and injury totals for the bundled ADS splits.
 - **GitHub Actions**
   - GitHub Actions automatically runs the test suite whenever code is pushed or a pull request is opened. Tests can also be started manually through the GitHub Actions tab.
   - The workflow installs dependencies from requirements.txt and executes make test.

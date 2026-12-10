@@ -378,7 +378,7 @@ print("\nMissing values:")
 print(adas_final.isna().sum())
 
 # Create the processed data folder
-output_folder = data_folder.parent.parent.parent /"CS506-Project" / "data" / "processed"
+output_folder = data_folder.parent / "processed"
 output_folder.mkdir(parents=True, exist_ok=True)
 
 # Save the modeling dataset
