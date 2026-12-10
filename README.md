@@ -3,7 +3,7 @@
 
 **Team:** Emily Xu (emilyxu@bu.edu), Justin Shi (shij@bu.edu), Yangkai Zhou (kkzhou27@bu.edu), Matthew Chen (mdc260@bu.edu)  
 **Course:** CS 506, Fall 2026  
-**Presentation video:** *[YouTube link]*  
+**Presentation video:** https://youtu.be/E_jrQdx1AEk  
 **Interactive results site:** https://logan-yk.github.io/cs506-crash-visualization/
 
 ---
